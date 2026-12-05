@@ -1,13 +1,41 @@
-# Native N1: Linux x86-64 bootstrap
+# Native N2: original Stereo Madness preview
 
-N1 builds a standalone **diagnostic**, not a playable game. It opens a real
-SDL2/OpenGL window, displays a texture decoded from your fingerprint-verified
-local Geometry Dash 1.0 APK, and runs selected reconstructed C++ natively.
-The graphics path is not yet a Cocos scene. It does not run Android, ADB, or
-any original game executable. The [ADB launcher](../launcher/README.md) is
-separate and has no role in N1.
+N2 recovers the original Stereo Madness layout from the fingerprint-verified
+local APK and renders a **static Cocos scene** on Linux x86-64. It does not
+execute the original `PlayLayer`, Android, ADB, or the original game
+executable. The actual engine is the upstream 2.0.4 comparison backend,
+not a completed 2.0.1 Linux backport. The N1 atlas diagnostic remains
+available, and the [ADB launcher](../launcher/README.md) is separate.
 
-## Build and run
+## Build and run the Cocos preview
+
+Use the pinned source checkout described in the [engine notes](engine/README.md).
+In addition to the N1 dependencies below, install development packages for
+GLEW, Fontconfig, FreeType, libxml2, JPEG and TIFF.
+
+```sh
+cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release \
+  -DGD_COCOS_SOURCE="$COCOS_204" -DGD_NATIVE_TEST_APK="$APK"
+cmake --build native/build --parallel
+native/build/render/gd_native_n2 --apk "$APK"
+```
+
+`COCOS_204` is a local clean checkout of the pinned 2.0.4 commit, not a
+prebuilt engine. Use `--camera-x 10000` to inspect a later viewport,
+`--frames 3` for a bounded run, or Escape/close to exit the window.
+No play controls or physics are active. To enable offscreen verification:
+
+```sh
+cmake -S native -B native/build -DGD_NATIVE_TEST_GRAPHICS=ON
+SDL_VIDEODRIVER=offscreen LIBGL_ALWAYS_SOFTWARE=1 \
+  ctest --test-dir native/build --output-on-failure
+```
+
+If `GD_COCOS_SOURCE` is unset, the build skips Cocos and still builds the
+N1 diagnostic, native parser and `levels/gd_level_probe`. See
+[the N2 report](N2.md) for the verified native scope.
+
+## Build and run the N1 diagnostic
 
 On Debian-family Linux x86-64, install a C++17 compiler, CMake 3.18 or newer,
 Python 3, OpenSSL and zlib development packages, libpng, SDL2 and GL/GLX:

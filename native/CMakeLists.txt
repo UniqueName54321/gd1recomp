@@ -11,7 +11,9 @@ option(GD_NATIVE_TEST_GRAPHICS "Register the real window test (requires a displa
 set(GD_NATIVE_TEST_APK "" CACHE FILEPATH "Optional local pinned APK used only for CTest")
 
 add_subdirectory(resources)
+add_subdirectory(levels)
 add_subdirectory(gameplay)
+add_subdirectory(scene)
 find_package(PNG REQUIRED)
 add_executable(gd_native_n1 n1_main.cpp)
 target_compile_features(gd_native_n1 PRIVATE cxx_std_17)
@@ -35,6 +37,10 @@ if(BUILD_TESTING AND GD_NATIVE_TEST_APK)
     add_test(NAME native_verified_apk
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/resources/check_apk.py"
                 $<TARGET_FILE:gd_asset_probe> "${GD_NATIVE_TEST_APK}")
+    add_test(NAME native_stereo_madness_data
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/levels/check_level.py"
+                $<TARGET_FILE:gd_level_probe> "${GD_NATIVE_TEST_APK}")
+    set_tests_properties(native_stereo_madness_data PROPERTIES TIMEOUT 30)
     add_test(NAME native_n1_headless
         COMMAND gd_native_n1 --apk "${GD_NATIVE_TEST_APK}" --headless)
     set_tests_properties(native_n1_headless PROPERTIES
@@ -44,4 +50,11 @@ if(BUILD_TESTING AND GD_NATIVE_TEST_APK)
             COMMAND gd_native_n1 --apk "${GD_NATIVE_TEST_APK}" --frames 3)
         set_tests_properties(native_n1_graphics PROPERTIES TIMEOUT 30)
     endif()
+endif()
+
+# Cocos is a separate source-only comparison backend; N1 still builds without it.
+set(GD_COCOS_SOURCE "" CACHE PATH "Local checkout of the pinned Cocos2d-x 2.0.4 source")
+if(GD_COCOS_SOURCE)
+    add_subdirectory(engine)
+    add_subdirectory(render)
 endif()

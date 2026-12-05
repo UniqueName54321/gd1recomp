@@ -111,10 +111,14 @@ ApkAssets::ApkAssets(const std::filesystem::path& file) {
         pos += 46 + name_len + extra + comment;
 
         std::string_view name(reinterpret_cast<const char*>(apk_.data() + header + 46), name_len);
-        if (name.substr(0, 7) != "assets/" || name == "assets/")
+        const bool builtin_member = name == "lib/armeabi/libgame.so";
+        const bool asset = name.substr(0, 7) == "assets/" && name != "assets/";
+        if (!builtin_member && !asset)
             continue;
-        name.remove_prefix(7);
-        require(asset_name(name) && !contains(name), "Unsupported or duplicate asset entry");
+        const auto relative_name = asset ? name.substr(7) : std::string_view{};
+        if (asset)
+            require(asset_name(relative_name) && !contains(relative_name),
+                    "Unsupported or duplicate asset entry");
 
         const auto flags = u16(apk_, header + 8);
         const auto method = u16(apk_, header + 10);
@@ -138,8 +142,15 @@ ApkAssets::ApkAssets(const std::filesystem::path& file) {
                            apk_.begin() + local + 30), "ZIP local/directory asset name mismatch");
         const auto offset = local + 30 + skip;
         span(offset, compressed, central);
-        assets_.push_back({std::string(name), size});
-        data_.push_back({static_cast<std::uint32_t>(offset), compressed, crc, method});
+        const Entry entry{static_cast<std::uint32_t>(offset), compressed, crc, method};
+        if (builtin_member) {
+            require(builtin_member_.compressed == 0 && size == 5551628 && crc == 0x60fa62f4,
+                    "Unexpected built-in level ZIP container");
+            builtin_member_ = entry;
+        } else {
+            assets_.push_back({std::string(relative_name), size});
+            data_.push_back(entry);
+        }
     }
     require(pos == end && !assets_.empty(), "Incomplete APK asset directory");
 }
@@ -154,9 +165,13 @@ Bytes ApkAssets::read(std::string_view name) const {
                                  [name](const auto& entry) { return entry.name == name; });
     if (it == assets_.end())
         throw std::runtime_error("Asset not available in the reference APK");
-    const auto& entry = data_[static_cast<std::size_t>(it - assets_.begin())];
+    return decode(data_[static_cast<std::size_t>(it - assets_.begin())], it->size);
+}
+
+Bytes ApkAssets::decode(const Entry& entry, std::uint32_t size) const {
+    span(entry.offset, entry.compressed, apk_.size());
     const auto* source = apk_.data() + entry.offset;
-    Bytes result(it->size);
+    Bytes result(size);
     if (entry.method == 0) {
         std::copy_n(source, entry.compressed, result.data());
     } else {
@@ -164,15 +179,15 @@ Bytes ApkAssets::read(std::string_view name) const {
         zs.next_in = const_cast<Bytef*>(source);  // zlib does not modify the input
         zs.avail_in = entry.compressed;
         zs.next_out = result.data();
-        zs.avail_out = it->size;
+        zs.avail_out = size;
         require(inflateInit2(&zs, -MAX_WBITS) == Z_OK, "Could not start asset decompression");
         const auto rc = inflate(&zs, Z_FINISH);
         const auto used = zs.total_in, written = zs.total_out;
         inflateEnd(&zs);
-        require(rc == Z_STREAM_END && used == entry.compressed && written == it->size,
+        require(rc == Z_STREAM_END && used == entry.compressed && written == size,
                 "Invalid compressed asset");
     }
-    require(crc32(0, result.data(), it->size) == entry.crc, "Asset CRC mismatch");
+    require(crc32(0, result.data(), size) == entry.crc, "Asset CRC mismatch");
     return result;
 }
 }
