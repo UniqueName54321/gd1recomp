@@ -28,3 +28,6 @@ local-analysis/
 *.key
 *.p12
 *.keystore
+
+# Data imported locally for the standalone port is never tracked.
+/native/local-assets/

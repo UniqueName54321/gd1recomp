@@ -6,13 +6,29 @@
 all domains, the verifier reports 437 exact symbols, with eight
 additional stripped helpers verified separately.
 
-gd1recomp is an unofficial, matching C++ reconstruction of the original
-Android Geometry Dash 1.0 (version code 2, `armeabi/libgame.so`). It is
-**not a playable rebuild, native port, or redistribution of the game**.
-These source files produce isolated verification fixtures, not a replacement
-library or APK. The optional [ADB launcher](launcher/README.md) runs the
-original APK you supply in a compatible Android guest; it does not run the
-reconstruction.
+gd1recomp is an unofficial project for the original Android Geometry Dash
+1.0 (version code 2, `armeabi/libgame.so`). The two tracks share a repository
+but measure different outcomes.
+
+## Development and releases
+
+| Track | Branch | Release gate |
+| --- | --- | --- |
+| Matching decompilation | [`main`](https://github.com/UniqueName54321/gd1recomp/tree/main) | `v0.x.0` tags mark major coverage milestones. **`v0.3.0` requires at least 30% verified RobTop-attributed executable symbol byte coverage** and a passing clean-checkout matching gate. |
+| Native port | [`native-port`](https://github.com/UniqueName54321/gd1recomp/tree/native-port) | Experimental releases use `native-v0.x.0-alpha` tags and are marked as GitHub pre-releases. **`native-v0.1.0-alpha` requires a standalone native build in which a human can start, play, and complete Stereo Madness without Android emulation.** |
+
+The matching code builds verification fixtures, not a replacement library
+or playable game. The optional [ADB launcher](launcher/README.md) runs the
+original APK in a compatible Android guest and does not qualify as a native
+build. The native branch is reserved for port development; its existence
+doesn't mean there is a playable build yet.
+
+Verified improvements flow from `main` to `native-port` at sync points.
+Portable runtime and compatibility code lives under `native/` on the native
+branch. It does not flow back into the matching source or the coverage
+numerator. Neither track distributes proprietary APKs, original assets,
+extracted executables, or raw binary dumps. Any required original data stays
+local and comes from the user's legally obtained copy.
 
 ## What matches
 

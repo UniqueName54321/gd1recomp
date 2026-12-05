@@ -4,6 +4,39 @@ Read this file before changing the reconstruction. These instructions govern
 this project only; follow the user's current milestone and preserve unrelated
 work already in the checkout.
 
+## Branches and release gates
+
+- **`main`:** byte-exact matching only. Keep the original compiler profile,
+  provenance, baselines, ownership rules, and verification gate. Releases
+  use `v0.x.0` tags for major coverage milestones. Do not create `v0.3.0`
+  until the machine-readable verifier report from a clean checkout shows
+  at least 30% RobTop-attributed executable symbol byte coverage and the
+  full gate passes. Use exact byte totals, not a rounded percentage:
+  `10 * executable_bytes_exact >= 3 * executable_bytes_total` for the
+  `game` domain. No native work contributes to either quantity.
+- **`native-port`:** functional progress, not matching percentages.
+  Keep portable runtime, compatibility code, and native tests in
+  `native/`. Consume verified matching source without rewriting its
+  isolated ABI slices for portability; put adaptations behind native
+  interfaces. Preserve the meaning and scope of the matching verifier and
+  `evidence/progress.json` on this branch as well.
+- **Sync is one-way.** After a verified matching milestone, check whether
+  `native-port` is behind. Merge a verified `main` commit into a sync
+  branch based on `native-port`. Run the full matching gate and any
+  existing native build and tests before updating `native-port`.
+  Never merge the native branch back into `main`. If a native contributor
+  identifies a matching improvement, submit a separate matching-only
+  change and verify it on `main` first.
+- **Native release gate:** tag experimental releases `native-v0.x.0-alpha`
+  and mark them as GitHub pre-releases. For `native-v0.1.0-alpha`, verify
+  a human-controlled, end-to-end Stereo Madness clear from a standalone
+  build on a supported host, from launch through the completion screen,
+  with no Android guest, emulation, ADB, or Android game binary running.
+  Record the commit, host and commands, and test manual input, death and retry.
+- Preserve `v0.1.0` and `v0.2.0`. Do not create a new release tag before its
+  own gate passes. No proprietary data or raw dumps in either branch, tags,
+  release artifacts, test fixtures, issues, or pull requests.
+
 ## Objective and boundaries
 
 - Recover readable, typed C++ for the **pinned Android Geometry Dash 1.0 APK,
@@ -34,6 +67,7 @@ work already in the checkout.
 | `reference/` | Hand-authored matching and ABI notes. Generate any optional decompiler output locally and keep it out of Git. |
 | `evidence/` | Stable fingerprint, native symbol inventory, verification results and milestone write-ups. Keep prior reports identifiable when updating an aggregate snapshot. |
 | `PROGRESS.md` | Generated summary; regenerate from a successful fresh matcher report. |
+| `native/` (native branch only) | Standalone port, compatibility code and native tests; never a matching input or coverage source. |
 | `build/`, `dist/` | Local verification products and source-only deliverable archives. Do not commit compiled fixtures or include them in ZIPs. |
 
 Keep `src/level.cpp` and `src/level_abi.h` isolated from gameplay ABI views.

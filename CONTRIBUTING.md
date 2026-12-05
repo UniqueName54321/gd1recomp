@@ -17,6 +17,38 @@ outside Git. Use symbol names and addresses, concise behavioral findings,
 and synthetic tests to document reference behavior. Use a GitHub
 no-reply commit address if you do not want to publish your email.
 
+## Choose a target branch
+
+- Open matching and verifier changes against **`main`**. Its `v0.x.0`
+  releases follow verified coverage milestones. The next one, `v0.3.0`,
+  requires at least 30% verified RobTop-attributed executable symbol bytes
+  and a passing clean-checkout matching gate.
+- Open standalone port changes against **`native-port`**. Put native code,
+  adapters, build files, and native tests under `native/`; do not use
+  the matching source tree for portable approximations. Submit evidence
+  of what actually builds or plays. Do not put native work in the matching
+  manifests or coverage totals.
+
+Sync verified matching improvements in the direction `main` → `native-port`
+only. At a verified matching milestone, open a sync PR against
+`native-port` from a branch based on it. Merge the verified `main` commit,
+record its SHA in the PR, and run the matching gate and the native tests
+available on that branch. Do not use a native-to-main merge, even to
+bring back a small matching change; submit that change separately to
+`main` with its original ARM matching evidence.
+
+Native release tags are `native-v0.x.0-alpha`. Mark experimental GitHub
+releases as **pre-releases**. Before `native-v0.1.0-alpha`, record a
+human-controlled Stereo Madness completion with a standalone native build,
+without Android emulation, the ADB launcher or an Android game binary.
+A menu, demo, bot replay or partial level does not satisfy the gate. Include
+the build/run commands and supported host, and verify that the release
+does not package game data. Version future native releases by functional
+playability; the matching percentage is not a port metric.
+
+Do not move `v0.1.0` or `v0.2.0`, or create a new tag before its gate passes.
+The excluded-material policy above applies to both tracks and their releases.
+
 ## Matching changes
 
 1. Start from the pinned build described in the README. Identify the exact
