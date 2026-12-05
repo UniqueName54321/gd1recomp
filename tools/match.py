@@ -72,20 +72,20 @@ def main():
     prefix=[a.qemu_i386] if a.qemu_i386 else []
     if a.i386_loader:prefix.extend([a.i386_loader,"--library-path",a.i386_libdir])
     if not compiler.is_file():p.error(f"Compiler not found: {compiler}")
-    bundles=("accessors","logic","gameplay","level","scene","frames","init_entry","init_local","init_audio","play_init","init_helpers","init_factories","lifecycle_owners","play_reset","player_death","player_init")
+    bundles=("accessors","logic","gameplay","level","scene","frames","init_entry","init_local","init_audio","play_init","init_helpers","init_factories","lifecycle_owners","play_reset","player_death","player_init","visual_camera_effects","ship_visual","visual_objects","camera")
     tables={}
     placed_functions=set()
     for name in bundles:
         cpp=root/f"src/{name}.cpp"
         if not cpp.is_file():p.error(f"Missing C++ source: {cpp.name}")
         asm=a.out/f"{name}.s";obj=a.out/f"{name}.o"
-        sections=["-ffunction-sections"] if name in ("gameplay","level","scene","frames","init_entry","init_local","init_audio","play_init","init_helpers","init_factories","lifecycle_owners","play_reset","player_death","player_init") else []
+        sections=["-ffunction-sections"] if name in ("gameplay","level","scene","frames","init_entry","init_local","init_audio","play_init","init_helpers","init_factories","lifecycle_owners","play_reset","player_death","player_init","visual_camera_effects","ship_visual","visual_objects","camera") else []
         common=prefix+[compiler,"-quiet",*arm_flags,"-mthumb","-mfpu=vfp","-mbionic",
                        "-fPIC","-O0","-fomit-frame-pointer","-fno-exceptions","-fno-rtti",
                        "-fno-unwind-tables",*sections]
         deferred=["-fstack-protector","--param","ssp-buffer-size=4096"]
         profile=[] if name in ("accessors","logic","gameplay") else deferred
-        if name in ("init_helpers","play_init","lifecycle_owners","play_reset","player_init"):
+        if name in ("init_helpers","play_init","lifecycle_owners","play_reset","player_init","visual_camera_effects","ship_visual","camera"):
             profile=profile+["-mtune=xscale"]  # instruction selection, same ARMv5TE ISA
         if name=="lifecycle_owners":
             profile=profile+["-fdata-sections"]  # isolate vtable shape scaffolding
@@ -111,12 +111,14 @@ def main():
             replace_compiled_sections(asm,tuned,(tuned_symbol,),"xscale")
         if name=="gameplay":
             split_collision_table(asm)
+        if name == "visual_objects":
+            split_table(asm,"_ZN9PlayLayer16applyEnterEffectEP10GameObject",".gd_enter_effect_table")
         if name == "init_audio":
             split_table(asm,"_ZN10LevelTools16getAudioFileNameEi",".gd_init_filename_table")
             split_table(asm,"_ZN10LevelTools14getAudioStringEi",".gd_init_chart_table")
-        if name in ("level","scene","init_entry","init_audio","init_local","play_init","init_helpers","init_factories","play_reset","player_death","player_init"):discard_abi_only_constructors(asm)
+        if name in ("level","scene","init_entry","init_audio","init_local","play_init","init_helpers","init_factories","play_reset","player_death","player_init","visual_camera_effects","ship_visual","visual_objects","camera"):discard_abi_only_constructors(asm)
         run([a.assembler,*arm_flags,"-meabi=5","-o",obj,asm])
-        if name in ("gameplay","level","scene","frames","init_entry","init_local","init_audio","play_init","init_helpers","init_factories","lifecycle_owners","play_reset","player_death","player_init"):
+        if name in ("gameplay","level","scene","frames","init_entry","init_local","init_audio","play_init","init_helpers","init_factories","lifecycle_owners","play_reset","player_death","player_init","visual_camera_effects","ship_visual","visual_objects","camera"):
             fixture_out=a.out if name=="gameplay" else a.out/name
             fixture_out.mkdir(exist_ok=True)
             fixture=(place_frames if name=="frames" else place)(ref,obj,fixture_out,a.assembler,a.linker)
@@ -139,7 +141,7 @@ def main():
         for sym in elf.symbols(".symtab"):tables[sym[0]]=(elf,sym)
     original={s[0]:s for s in ref.symbols(".dynsym")}
     targets=[]
-    for name in ("candidates.tsv","logic.tsv","gameplay.tsv","physics-candidates.tsv","level-candidates.tsv","frames.tsv","init-entry.tsv","lifecycle.tsv"):
+    for name in ("candidates.tsv","logic.tsv","gameplay.tsv","physics-candidates.tsv","level-candidates.tsv","frames.tsv","init-entry.tsv","lifecycle.tsv","visual.tsv"):
         f=root/"src"/name
         rows=[line.split("\t") for line in f.read_text().splitlines()]
         targets.extend(rows)
@@ -160,13 +162,13 @@ def main():
     if unlisted:=placed_functions-INIT_PRIVATE.keys()-{symbol for symbol,_ in targets}:
         raise ValueError(f"Missing verification manifest entries: {sorted(unlisted)}")
     # Lock coverage by identity as well as count; a new match cannot replace
-    # a regressed or omitted v0.1.0 match.
-    baseline_path=root/"evidence/arm-byte-matches-v0.1.0.tsv"
+    # a regressed or omitted Milestone 10 match.
+    baseline_path=root/"evidence/arm-byte-matches-milestone-10.tsv"
     with baseline_path.open(encoding="utf-8",newline="") as old:
         baseline={r["symbol"]:(r["apk_address"],int(r["apk_bytes"]))
                   for r in csv.DictReader(old,delimiter="\t") if r["status"]=="exact"}
-    if len(baseline)!=259:
-        raise ValueError("The public v0.1.0 baseline must contain 259 exact symbols")
+    if len(baseline)!=278:
+        raise ValueError("The Milestone 10 baseline must contain 278 exact symbols")
     verified={}
     tally={}
     with (a.out/"matches.tsv").open("w",encoding="utf-8",newline="") as f:
@@ -186,7 +188,7 @@ def main():
             tally[status]=tally.get(status,0)+1
             w.writerow([status,f"0x{src[1]&~1:08x}",len(expect),len(actual),symbol,method,difference])
     if regressions := sorted(n for n,v in baseline.items() if verified.get(n)!=v):
-        raise ValueError(f"v0.1.0 regressions: {regressions}")
+        raise ValueError(f"Milestone 10 regressions: {regressions}")
     # The eight relocated offsets are part of the original collision
     # control flow. Comparing the dispatcher body alone is insufficient.
     collision_table=(a.out/"collision-table-verdict.txt").read_text().strip()

@@ -89,6 +89,19 @@ run_suite 'PASS 14 ARM lifecycle differential and 0 oracle-only cases' \
 run_suite 'PASS 9 ARM constructor/destructor ownership differential cases' \
     "$tools/check_lifecycle_owners.py" "$apk" "$build/lifecycle_owners/gameplay.elf"
 
+run_suite 'PASS 7 ARM gravity sweep and camera-shake differential cases' \
+    "$tools/check_visual_effects.py" "$apk" "$build/visual_camera_effects/gameplay.elf"
+
+run_suite 'PASS 14 ship transition differential cases (controlled Cocos/math collaborators)' \
+    "$tools/check_ship_visual.py" "$apk" "$build/ship_visual/gameplay.elf"
+run_suite 'PASS: 9 original-vs-rebuilt visual object state cases' \
+    "$tools/check_visual_objects.py" "$apk" "$build/visual_objects/gameplay.elf"
+
+run_suite 'PASS 20 ARM visual differential and 0 oracle-only cases' \
+    "$tools/check_visual.py" "$apk" --fixture "$build/camera/gameplay.elf" \
+    --fixture "$build/visual_objects/gameplay.elf" --fixture "$build/visual_camera_effects/gameplay.elf" \
+    --fixture "$build/gameplay.elf"
+
 python3 "$tools/check_init_trace.py" "$apk"
 python3 -m unittest discover -s "$tools" -p test_progress.py 2>&1 | tee "$tmp/tracker.log"
 grep -Eq '^Ran 9 tests? in ' "$tmp/tracker.log"
@@ -97,4 +110,4 @@ python3 "$tools/progress.py" "$apk" --matches "$build/matches.tsv" --check "$roo
 python3 "$tools/progress.py" "$apk" --matches "$build/matches.tsv" --json > "$tmp/progress.json"
 diff -u -- "$root/evidence/progress.json" "$tmp/progress.json"
 
-printf '\nRelease verified: matching rosters, 280 ARM differential cases (250 baseline + 30 lifecycle), 9 tracker tests, static init trace, and both progress snapshots.\n'
+printf '\nRelease verified: matching rosters, 330 ARM differential cases (280 baseline + 50 visual), 9 tracker tests, static init trace, and both progress snapshots.\n'

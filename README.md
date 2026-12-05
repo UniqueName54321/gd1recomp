@@ -1,9 +1,9 @@
 # gd1recomp
 
-**13.14% of RobTop-attributed executable symbol bytes match exactly**
+**15.60% of RobTop-attributed executable symbol bytes match exactly**
 
-46,292 of 352,222 tracked bytes across 269 RobTop function entries. Across
-all domains, the verifier reports 278 exact symbols, with seven
+54,936 of 352,222 tracked bytes across 282 RobTop function entries. Across
+all domains, the verifier reports 291 exact symbols, with seven
 additional stripped helpers verified separately.
 
 gd1recomp is an unofficial, matching C++ reconstruction of the original
@@ -21,6 +21,13 @@ level settings and object parsing, frame lookup, and the full
 6,660-byte `PlayLayer::init`. [Milestone 10](evidence/MILESTONE-10.md)
 adds player construction, initialization, death and reset, deferred
 respawn, and the player and play-layer constructors and destructors.
+
+[Milestone 11](evidence/MILESTONE-11.md) follows the original camera
+and visual update path. The full 2,464-byte `PlayLayer::updateCamera`
+matches, including cube and ship follow, vertical limits, background
+parallax and ground tiling. Section culling, object entry effects,
+ship-mode transitions and gravity overlays also match. Modern Geometry Dash's rendering and physics are outside
+this project.
 
 Many collaborators remain imports, including parts of the Cocos engine,
 visual effects and audio backends, the JNI bridge, and end-portal
@@ -77,8 +84,8 @@ install QEMU user mode and an i386 glibc runtime and append:
 Adjust those paths for your distribution. Use `--assembler` and `--linker`
 to override the ARM binutils paths. The release checker creates a fresh
 temporary build, verifies the exact and stripped match lists, and runs
-all 250 original ARM cases plus the new lifecycle suites, nine progress
-tests, and the static initializer check. It also checks both coverage
+330 ARM differential cases (280 preserved plus 50 new visual cases),
+nine progress tests, and the static initializer check. It also checks both coverage
 snapshots. The ARM tests execute original and
 recompiled routines on the same inputs, with controlled collaborators for
 engine services. They are not full-game integration tests.
@@ -114,7 +121,10 @@ are not distributed here. The hand-authored
 [player death](reference/PLAYER-DEATH.md),
 [level reset](reference/PLAYLAYER-RESET.md), and
 [teardown ownership](reference/LIFECYCLE-OWNERSHIP.md) notes, explain the
-reconstruction. See [Milestone 9](evidence/MILESTONE-9.md) for the initial
+reconstruction. The visual pass has notes on [camera](reference/CAMERA.md),
+[objects and culling](reference/VISUAL-OBJECTS.md),
+[ship transitions](reference/SHIP-TRANSITIONS.md), and
+[gravity and shake effects](reference/VISUAL-EFFECTS.md). See [Milestone 9](evidence/MILESTONE-9.md) for the initial
 publication and [Milestone 10](evidence/MILESTONE-10.md) for this pass.
 
 ## Contributing and rights

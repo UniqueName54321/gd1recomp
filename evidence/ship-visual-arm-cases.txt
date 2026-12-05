@@ -1,0 +1,17 @@
+PASS ground: animated move, ease and four fades
+PASS ground: immediate positioning and opacity
+PASS ground: active latch skips repeated actions
+PASS ship: animated camera and floored portal track
+PASS ship: direct camera and bottom-floor clamp
+PASS ship: already active mask still retargets camera
+PASS ship: just below the next 30-unit tile
+PASS player: enter ship at normal gravity
+PASS player: enter ship with inverted scale
+PASS player: leave ship and emit green ring
+PASS player: reset exit suppresses portal ring
+PASS player: duplicate fly request leaves state untouched
+PASS player: duplicate cube request leaves state untouched
+PASS ship: linked player and ground transition
+PASS 14 ship transition differential cases (controlled Cocos/math collaborators)
+
+Negative control: a temporary source copy changed the normal exit ring blue component from 100 to 101. The matcher found one different byte and the ARM event comparison rejected the changed color.

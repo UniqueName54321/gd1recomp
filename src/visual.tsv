@@ -1,0 +1,13 @@
+_ZN9PlayLayer11shakeCameraEf	Camera shake and scheduled stop
+_ZN9PlayLayer17playGravityEffectEb	Viewport gravity sweep and cleanup action
+_ZN9PlayLayer15switchToFlyModeEP10GameObjectb	Portal ship-mode camera and ground transition
+_ZN9PlayLayer15animateInGroundEb	Ship ground mask position and fade
+_ZN9PlayLayer16updateVisibilityEv	Section culling and visibility update
+_ZN9PlayLayer16applyEnterEffectEP10GameObject	Viewport-dependent entry animation
+_ZN9PlayLayer14getRelativeModEN7cocos2d7CCPointEfff	Relative section effect modifier
+_ZN10GameObject10setVisibleEb	Independent glow visibility propagation
+_ZN10GameObject10setOpacityEh	Independent glow opacity propagation
+_ZN10GameObject14activateObjectEv	Section activation and attached effects
+_ZN10GameObject16deactivateObjectEv	Section deactivation and attached effects
+_ZN12PlayerObject13toggleFlyModeEb	Sprite, particle and streak changes entering or leaving flight
+_ZN9PlayLayer12updateCameraEf	Per-frame camera follow, bounds, shake, parallax and ground tiling

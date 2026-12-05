@@ -148,7 +148,8 @@ def place(ref, obj, out, assembler, linker):
                    ".gd_scene_noMusic":0x45b038,
                    ".gd_reset_attempt_stat":0x45aea8, ".gd_reset_attempt_format":0x45aeac,
                    ".gd_reset_practice_track":0x45aeb8, ".gd_death_explode_sound":0x45ae38,
-                   ".gd_death_explode_particle":0x4a13c4,
+                   ".gd_death_explode_particle":0x4a13c4, ".gd_visual_gravity_overlay":0x45ae24,
+                   ".gd_enter_effect_table":0x45adfc,
                    ".gd_player_primary_format":0x4a1338, ".gd_player_secondary_format":0x4a134c,
                    ".gd_player_ship_frame":0x4a1364, ".gd_player_drag_effect":0x4a1374,
                    ".gd_player_ship_drag_effect":0x4a1388, ".gd_player_land_effect":0x4a13a0,
@@ -233,6 +234,9 @@ def place(ref, obj, out, assembler, linker):
             if length!=32:raise ValueError("Expected eight collision dispatch entries")
             (out/"collision-table-verdict.txt").write_text(
                 ("exact" if actual==original else "translated")+"\n")
+        elif data == ".gd_enter_effect_table":
+            if length != 32 or actual != original:
+                raise ValueError("Original eight-entry visual effect table differs")
         elif actual!=original:raise ValueError("Data differs from the APK: "+data)
     linked={s[0]:s for s in elf.symbols(".symtab") if s[0] in rebuilt}
     for name,sym in linked.items():

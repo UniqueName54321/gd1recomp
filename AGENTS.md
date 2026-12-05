@@ -52,7 +52,11 @@ enabled (scene, create and start) so it exercises rebuilt callers as well
 as rebuilt init. Lifecycle fixtures are linked separately from scenes.
 Keep their constructor/destructor ABI views isolated, never link simulated
 vtable slots into the reconstruction, and do not count local aliases or
-copied vtable data as executable matches.
+copied vtable data as executable matches. Keep camera, visual object,
+ship and effect fixtures isolated as well. Preserve ARM soft-float
+operation order, getter evaluation order, CCPoint temporaries and
+action callback adjustment in this path. The entry dispatch table is
+checked separately in its original non-executable section.
 
 ## Matching workflow
 
@@ -127,12 +131,15 @@ use that same fixture path for the differential harnesses.
 
 Do not promote an exact match merely because a positive control passes.
 Regression checks must preserve all existing exact verdicts (Milestone 5
-baseline: 229; Milestone 6: 238; Milestone 7: 246; v0.1.0: 259; Milestone 10: 278).
+baseline: 229; Milestone 6: 238; Milestone 7: 246; v0.1.0: 259; Milestone 10: 278; Milestone 11: 291).
 Rerun the 250 v0.1.0 ARM differential cases: 78 original motion/collision/level
 cases, 11 scene cases, 118 frame/tokenizer/equality cases, 5 full init
 cases, 10 scenery helper cases, and 28 audio lookup cases. Also rerun
-the Milestone 10 player initialization, death/reset and ownership suites,
-which run against the rebuilt linked fixture overlays. Run the
+the 30 Milestone 10 player initialization, death/reset and ownership cases,
+plus the 50 Milestone 11 ARM cases: 20 camera/visibility/physics, 14 ship,
+9 object state and 7 gravity-overlay and shake cases (330 total). The harnesses compare independently compiled linked fixture
+overlays. Do not present cases run only on the original APK as
+differential successes. Run the
 nine tracker tests and static init verifier. Keep tests focused on observed
 1.0 behavior, including failure paths, lifetime and ownership, and the
 actual order of side effects. Identify what is only traced, original code
@@ -154,8 +161,8 @@ executable totals.
   bytes. State the dynamic-symbol denominator, stripped/local blind spots,
   and the inclusion of in-symbol literal pools. Keep jump tables in
   non-executable sections out of executable-byte totals.
-- The M10 baseline is 46,292 / 352,222 RobTop-attributed executable symbol
-  span bytes (13.14%), up from 38,216 at v0.1.0. A generic matched symbol
+- The M11 baseline is 54,936 / 352,222 RobTop-attributed executable symbol
+  span bytes (15.60%), up from 46,292 in M10 and 38,216 at v0.1.0. A generic matched symbol
   such as `xComp` can remain unattributed. Do not change ownership or the
   denominator just to reach a coverage goal.
 - Distinguish original behavior observations, tracked translations and exact

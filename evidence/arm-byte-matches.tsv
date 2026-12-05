@@ -277,3 +277,16 @@ exact	0x0019b268	264	264	_ZN9PlayLayer18togglePracticeModeEb	Practice mode trans
 exact	0x001936e8	92	92	_Z5xCompPKvS0_	Spawn array comparison by x coordinate	
 exact	0x001b28b8	136	136	_ZN12PlayerObject6createEiPN7cocos2d7CCLayerE	Player allocation, autorelease and failure disposal	
 exact	0x001b2940	2564	2564	_ZN12PlayerObject4initEiPN7cocos2d7CCLayerE	Player sprites, physics and particle setup	
+exact	0x0019637c	116	116	_ZN9PlayLayer11shakeCameraEf	Camera shake and scheduled stop	
+exact	0x00199800	644	644	_ZN9PlayLayer17playGravityEffectEb	Viewport gravity sweep and cleanup action	
+exact	0x00199a84	544	544	_ZN9PlayLayer15switchToFlyModeEP10GameObjectb	Portal ship-mode camera and ground transition	
+exact	0x00199ca4	804	804	_ZN9PlayLayer15animateInGroundEb	Ship ground mask position and fade	
+exact	0x00198094	936	936	_ZN9PlayLayer16updateVisibilityEv	Section culling and visibility update	
+exact	0x00198450	1172	1172	_ZN9PlayLayer16applyEnterEffectEP10GameObject	Viewport-dependent entry animation	
+exact	0x001988e4	404	404	_ZN9PlayLayer14getRelativeModEN7cocos2d7CCPointEfff	Relative section effect modifier	
+exact	0x001b96cc	222	222	_ZN10GameObject10setVisibleEb	Independent glow visibility propagation	
+exact	0x001b95b0	102	102	_ZN10GameObject10setOpacityEh	Independent glow opacity propagation	
+exact	0x001b8218	248	248	_ZN10GameObject14activateObjectEv	Section activation and attached effects	
+exact	0x001b8310	160	160	_ZN10GameObject16deactivateObjectEv	Section deactivation and attached effects	
+exact	0x001b5b18	828	828	_ZN12PlayerObject13toggleFlyModeEb	Sprite, particle and streak changes entering or leaving flight	
+exact	0x00198d58	2464	2464	_ZN9PlayLayer12updateCameraEf	Per-frame camera follow, bounds, shake, parallax and ground tiling	
