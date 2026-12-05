@@ -258,3 +258,22 @@ exact	0x00226580	164	164	_ZN17AudioEffectsLayer6createESs	Audio effects factory 
 exact	0x00198a78	160	160	_ZN9PlayLayer14tintBackgroundEN7cocos2d10_ccColor3BEf	Background tint and action replacement	
 exact	0x00198b18	360	360	_ZN9PlayLayer10tintGroundEN7cocos2d10_ccColor3BEf	Scenery tint and action replacement	
 exact	0x00193c58	6660	6660	_ZN9PlayLayer4initEP11GJGameLevel	Ordered PlayLayer initialization	
+exact	0x00193b5c	120	120	_ZN9PlayLayerC1Ev	PlayLayer complete-object construction	
+exact	0x00193ae4	30	30	_ZN9PlayLayerD0Ev	PlayLayer deleting destructor	
+exact	0x00193914	444	444	_ZN9PlayLayerD1Ev	PlayLayer complete-object destructor and owned releases	
+exact	0x00193744	444	444	_ZN9PlayLayerD2Ev	PlayLayer base-object destructor and owned releases	
+exact	0x00193ad0	20	20	_ZThn296_N9PlayLayerD0Ev	PlayLayer deleting destructor secondary-interface thunk	
+exact	0x00193900	20	20	_ZThn296_N9PlayLayerD1Ev	PlayLayer complete destructor secondary-interface thunk	
+exact	0x001b2774	136	136	_ZN12PlayerObjectC1Ev	PlayerObject complete-object construction	
+exact	0x001b2898	30	30	_ZN12PlayerObjectD0Ev	PlayerObject deleting destructor	
+exact	0x001b27fc	156	156	_ZN12PlayerObjectD1Ev	PlayerObject member and base destruction	
+exact	0x001b4d98	608	608	_ZN12PlayerObject11resetObjectEv	PlayerObject state/action reset	
+exact	0x001b516c	596	596	_ZN12PlayerObject15playerDestroyedEv	Player death particles and visual state	
+exact	0x0019a304	720	720	_ZN9PlayLayer13destroyPlayerEv	PlayLayer player death and deferred restart	
+exact	0x0019ab6c	252	252	_ZN9PlayLayer9fullResetEv	Full lifecycle reset	
+exact	0x0019ac68	1252	1252	_ZN9PlayLayer10resetLevelEv	Level attempt reset	
+exact	0x0019b14c	284	284	_ZN9PlayLayer14updateAttemptsEv	Attempt counters and label update	
+exact	0x0019b268	264	264	_ZN9PlayLayer18togglePracticeModeEb	Practice mode transition and music	
+exact	0x001936e8	92	92	_Z5xCompPKvS0_	Spawn array comparison by x coordinate	
+exact	0x001b28b8	136	136	_ZN12PlayerObject6createEiPN7cocos2d7CCLayerE	Player allocation, autorelease and failure disposal	
+exact	0x001b2940	2564	2564	_ZN12PlayerObject4initEiPN7cocos2d7CCLayerE	Player sprites, physics and particle setup	

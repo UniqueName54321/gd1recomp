@@ -39,6 +39,9 @@ def split_collision_table(path):
 # bytes are copied into the link fixture, source or distributable archive.
 DATA_IMPORTS = {
     "gd10_init_zero": 0x54bdf0,
+    "gd10_player_reset_point_zero": 0x54c360,
+    "gd10_player_point_zero": 0x54c360,
+    "gd10_player_rect_zero": 0x54c3a0,
     "gd10_chart_backOnTrack": 0x498190,
     "gd10_chart_stereoMadness": 0x498e48,
     "gd10_chart_polargeist": 0x49995c,
@@ -96,7 +99,10 @@ def relocate_original_got(ref, source, rebuilt, target, out):
 
 def place(ref, obj, out, assembler, linker):
     source = Elf(Path(obj).read_bytes())
-    target = {s[0]: s for s in ref.symbols(".dynsym") if s[3] == 2 and s[0]}
+    exports = {s[0]: s for s in ref.symbols(".dynsym") if s[0]}
+    target = {name: s for name, s in exports.items() if s[3] == 2}
+    vtables = {name: exports[name] for name in ("_ZTV9PlayLayer", "_ZTV12PlayerObject")}
+    target.update(vtables)
     # Stripped internal helper. The address is pinned to the verified APK.
     target["gd10_clock_seconds"]=("gd10_clock_seconds",0x1b1f6d,68,2,ref.names.index(".text"))
     target["gd10_color3"]=("gd10_color3",0x1b172d,0,2,ref.names.index(".text"))
@@ -117,7 +123,8 @@ def place(ref, obj, out, assembler, linker):
         target[label]=(label,va,0,2,ref.names.index(".text"))
     for label, (va, length) in INIT_PRIVATE.items():
         target[label]=(label,va,length,2,ref.names.index(".text"))
-    for label,va in (("lrand48",0x118a74),("round",0x1186e4),("ceil",0x1181ec)):
+    for label,va in (("lrand48",0x118a74),("round",0x1186e4),("ceil",0x1181ec),
+                     ("qsort",0x11881c),("gd10_death_color4",0x1b17a5)):
         target[label]=(label,va,0,2,ref.names.index(".text"))
     data_sections={".rodata":0x45ae1c,".gd_jump_stat":0x4a13c0,".gd_collision_table":0x45addc,
                    ".gd_level_separator":0x4a1814,".gd_level_ring_frame":0x4a1480,
@@ -139,6 +146,13 @@ def place(ref, obj, out, assembler, linker):
                    ".gd_scene_back2":0x45ad7c,".gd_scene_front3":0x45ad94,
                    ".gd_scene_back3":0x45adac,".gd_scene_back4":0x45adc4,
                    ".gd_scene_noMusic":0x45b038,
+                   ".gd_reset_attempt_stat":0x45aea8, ".gd_reset_attempt_format":0x45aeac,
+                   ".gd_reset_practice_track":0x45aeb8, ".gd_death_explode_sound":0x45ae38,
+                   ".gd_death_explode_particle":0x4a13c4,
+                   ".gd_player_primary_format":0x4a1338, ".gd_player_secondary_format":0x4a134c,
+                   ".gd_player_ship_frame":0x4a1364, ".gd_player_drag_effect":0x4a1374,
+                   ".gd_player_ship_drag_effect":0x4a1388, ".gd_player_land_effect":0x4a13a0,
+                   ".gd_player_streak":0x4a13b4, ".gd_player_streak_white":0x4a140c,
                    ".gd_init_sheet":0x45abb0, ".gd_init_glitter_file":0x45abc4,
                    ".gd_init_bg":0x45abd8, ".gd_init_ground_file":0x45abec,
                    ".gd_init_mask":0x45ac04, ".gd_init_line":0x45ac1c,
@@ -151,7 +165,7 @@ def place(ref, obj, out, assembler, linker):
                    ".gd_init_audio_dryOut":0x497c34, ".gd_init_audio_polargeist":0x497c40,
                    ".gd_init_audio_stereoMadness":0x497c50, ".gd_init_audio_xStep":0x497c64,
                    ".gd_init_audio_jumper":0x497c70, ".gd_init_audio_timeMachine":0x497c7c}
-    rebuilt = {s[0]: s for s in source.symbols(".symtab") if s[3] == 2 and s[0]}
+    rebuilt = {s[0]: s for s in source.symbols(".symtab") if s[3] == 2 and s[0] and not s[0].startswith(".LTHUNK")}
     # Rebuilt entries always use the original addresses. In particular, the
     # full initializer may not overflow into the adjacent startGame body.
     for name,sym in rebuilt.items():
@@ -161,6 +175,9 @@ def place(ref, obj, out, assembler, linker):
     data_refs = {}
     for name, value, size, kind, section in source.symbols(".symtab", undefined=True):
         if section or not name or name=="_GLOBAL_OFFSET_TABLE_": continue
+        if name in vtables:
+            data_refs[name] = vtables[name][1]
+            continue
         if name in DATA_IMPORTS:
             data_refs[name] = DATA_IMPORTS[name]
             continue

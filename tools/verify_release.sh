@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproduce the public v0.1.0 release without reading an existing build/.
+# Verify the current gd1recomp matching baseline without using an existing build/.
 set -euo pipefail
 
 usage() {
@@ -79,6 +79,16 @@ run_suite 'PASS 10 original-vs-rebuilt ARM cases (Cocos doubles)' \
 run_suite '28 ARM audio lookup and allocator-lifetime cases passed.' \
     "$tools/check_init_audio.py" "$apk" "$build/init_audio/gameplay.elf"
 
+run_suite 'PASS: 7 original-vs-rebuilt player startup cases' \
+    "$tools/check_player_init.py" "$apk" "$build/player_init/gameplay.elf"
+run_suite 'PASS 14 ARM lifecycle differential and 0 oracle-only cases' \
+    "$tools/check_lifecycle.py" "$apk" \
+    --fixture "$build/play_reset/gameplay.elf" --fixture "$build/lifecycle_owners/gameplay.elf" \
+    --fixture "$build/player_death/gameplay.elf" --fixture "$build/level/gameplay.elf" \
+    --fixture "$build/play_init/gameplay.elf" --fixture "$build/gameplay.elf"
+run_suite 'PASS 9 ARM constructor/destructor ownership differential cases' \
+    "$tools/check_lifecycle_owners.py" "$apk" "$build/lifecycle_owners/gameplay.elf"
+
 python3 "$tools/check_init_trace.py" "$apk"
 python3 -m unittest discover -s "$tools" -p test_progress.py 2>&1 | tee "$tmp/tracker.log"
 grep -Eq '^Ran 9 tests? in ' "$tmp/tracker.log"
@@ -87,4 +97,4 @@ python3 "$tools/progress.py" "$apk" --matches "$build/matches.tsv" --check "$roo
 python3 "$tools/progress.py" "$apk" --matches "$build/matches.tsv" --json > "$tmp/progress.json"
 diff -u -- "$root/evidence/progress.json" "$tmp/progress.json"
 
-printf '\nRelease verified: matching rosters, 250 ARM differential cases, 9 tracker tests, static init trace, and both progress snapshots.\n'
+printf '\nRelease verified: matching rosters, 280 ARM differential cases (250 baseline + 30 lifecycle), 9 tracker tests, static init trace, and both progress snapshots.\n'

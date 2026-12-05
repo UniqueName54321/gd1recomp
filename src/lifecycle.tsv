@@ -1,0 +1,19 @@
+_ZN9PlayLayerC1Ev	PlayLayer complete-object construction
+_ZN9PlayLayerD0Ev	PlayLayer deleting destructor
+_ZN9PlayLayerD1Ev	PlayLayer complete-object destructor and owned releases
+_ZN9PlayLayerD2Ev	PlayLayer base-object destructor and owned releases
+_ZThn296_N9PlayLayerD0Ev	PlayLayer deleting destructor secondary-interface thunk
+_ZThn296_N9PlayLayerD1Ev	PlayLayer complete destructor secondary-interface thunk
+_ZN12PlayerObjectC1Ev	PlayerObject complete-object construction
+_ZN12PlayerObjectD0Ev	PlayerObject deleting destructor
+_ZN12PlayerObjectD1Ev	PlayerObject member and base destruction
+_ZN12PlayerObject11resetObjectEv	PlayerObject state/action reset
+_ZN12PlayerObject15playerDestroyedEv	Player death particles and visual state
+_ZN9PlayLayer13destroyPlayerEv	PlayLayer player death and deferred restart
+_ZN9PlayLayer9fullResetEv	Full lifecycle reset
+_ZN9PlayLayer10resetLevelEv	Level attempt reset
+_ZN9PlayLayer14updateAttemptsEv	Attempt counters and label update
+_ZN9PlayLayer18togglePracticeModeEb	Practice mode transition and music
+_Z5xCompPKvS0_	Spawn array comparison by x coordinate
+_ZN12PlayerObject6createEiPN7cocos2d7CCLayerE	Player allocation, autorelease and failure disposal
+_ZN12PlayerObject4initEiPN7cocos2d7CCLayerE	Player sprites, physics and particle setup

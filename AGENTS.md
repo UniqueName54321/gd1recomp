@@ -49,7 +49,10 @@ scene/level views. Keep loader data dependencies address-only where they
 refer to original asset contents, such as audio effects charts. Do not
 bundle those assets. Run the startup/ownership case with all three overlays
 enabled (scene, create and start) so it exercises rebuilt callers as well
-as rebuilt init.
+as rebuilt init. Lifecycle fixtures are linked separately from scenes.
+Keep their constructor/destructor ABI views isolated, never link simulated
+vtable slots into the reconstruction, and do not count local aliases or
+copied vtable data as executable matches.
 
 ## Matching workflow
 
@@ -124,10 +127,12 @@ use that same fixture path for the differential harnesses.
 
 Do not promote an exact match merely because a positive control passes.
 Regression checks must preserve all existing exact verdicts (Milestone 5
-baseline: 229; Milestone 6: 238; Milestone 7: 246; Milestone 8: 259).
-Rerun all 250 ARM differential cases: 78 original motion/collision/level
+baseline: 229; Milestone 6: 238; Milestone 7: 246; v0.1.0: 259; Milestone 10: 278).
+Rerun the 250 v0.1.0 ARM differential cases: 78 original motion/collision/level
 cases, 11 scene cases, 118 frame/tokenizer/equality cases, 5 full init
-cases, 10 scenery helper cases, and 28 audio lookup cases. Also run the
+cases, 10 scenery helper cases, and 28 audio lookup cases. Also rerun
+the Milestone 10 player initialization, death/reset and ownership suites,
+which run against the rebuilt linked fixture overlays. Run the
 nine tracker tests and static init verifier. Keep tests focused on observed
 1.0 behavior, including failure paths, lifetime and ownership, and the
 actual order of side effects. Identify what is only traced, original code
@@ -149,9 +154,10 @@ executable totals.
   bytes. State the dynamic-symbol denominator, stripped/local blind spots,
   and the inclusion of in-symbol literal pools. Keep jump tables in
   non-executable sections out of executable-byte totals.
-- The M8 baseline is 38,216 / 352,222 RobTop-attributed executable symbol
-  span bytes (10.85%). Do not change the attribution or denominator just
-  to reach a coverage goal.
+- The M10 baseline is 46,292 / 352,222 RobTop-attributed executable symbol
+  span bytes (13.14%), up from 38,216 at v0.1.0. A generic matched symbol
+  such as `xComp` can remain unattributed. Do not change ownership or the
+  denominator just to reach a coverage goal.
 - Distinguish original behavior observations, tracked translations and exact
   matches in the milestone report. Record totals, deltas, tests, blockers,
   and the next smallest useful source-matching target.
@@ -173,4 +179,5 @@ compiled artifacts, executable versions of fixtures, or the contents
 of a local APK. The public tree omits bulk binary-derived export files.
 Keep release coverage mechanically tied to verified code and unchanged
 ownership rules. `./tools/verify_release.sh` exercises the complete
-v0.1.0 regression gate from an isolated build directory.
+current regression gate from an isolated build directory. The original
+publication stays available under the immutable `v0.1.0` tag.

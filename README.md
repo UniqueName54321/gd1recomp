@@ -1,9 +1,9 @@
 # gd1recomp
 
-**10.85% of RobTop-attributed executable symbol bytes match exactly**
+**13.14% of RobTop-attributed executable symbol bytes match exactly**
 
-38,216 of 352,222 tracked bytes across 251 RobTop function entries. Across
-all attributed domains, the verifier reports 259 exact symbols, with seven
+46,292 of 352,222 tracked bytes across 269 RobTop function entries. Across
+all domains, the verifier reports 278 exact symbols, with seven
 additional stripped helpers verified separately.
 
 gd1recomp is an unofficial, matching C++ reconstruction of the original
@@ -16,13 +16,17 @@ reconstruction.
 
 ## What matches
 
-The first public release includes the main gameplay update and collision
-paths, level settings and object parsing, frame lookup and scene setup.
-`PlayLayer::init` matches its entire 6,660-byte symbol span. Numerous
-engine dependencies, scene teardown, end-portal initialization, the JNI
-bridge, rendering and audio integration, and a full linked game remain
-outside this release. The partial ABI types are useful for compiling
-individual routines, not headers for a working general-purpose engine.
+The public `v0.1.0` baseline matched gameplay update and collision paths,
+level settings and object parsing, frame lookup, and the full
+6,660-byte `PlayLayer::init`. [Milestone 10](evidence/MILESTONE-10.md)
+adds player construction, initialization, death and reset, deferred
+respawn, and the player and play-layer constructors and destructors.
+
+Many collaborators remain imports, including parts of the Cocos engine,
+visual effects and audio backends, the JNI bridge, and end-portal
+initialization. The verification fixtures are not a full linked game.
+The partial ABI types describe the compiled slices, not general-purpose
+engine headers.
 
 See [PROGRESS.md](PROGRESS.md) for the full breakdown and
 [evidence/progress.json](evidence/progress.json) for dashboard input. The
@@ -50,7 +54,7 @@ Archive SHA-256:
 ```sh
 git clone https://github.com/UniqueName54321/gd1recomp.git
 cd gd1recomp
-git checkout v0.1.0
+# To reproduce the original publication instead: git checkout v0.1.0
 
 python3 -m venv .venv
 . .venv/bin/activate
@@ -72,9 +76,10 @@ install QEMU user mode and an i386 glibc runtime and append:
 
 Adjust those paths for your distribution. Use `--assembler` and `--linker`
 to override the ARM binutils paths. The release checker creates a fresh
-temporary build, verifies the exact and stripped match lists, runs 250 ARM
-differential cases, nine progress tests and a static initializer check,
-and checks both coverage snapshots. The ARM tests execute original and
+temporary build, verifies the exact and stripped match lists, and runs
+all 250 original ARM cases plus the new lifecycle suites, nine progress
+tests, and the static initializer check. It also checks both coverage
+snapshots. The ARM tests execute original and
 recompiled routines on the same inputs, with controlled collaborators for
 engine services. They are not full-game integration tests.
 
@@ -105,7 +110,12 @@ machine-code dumps, bulky generated pseudocode, assets and executables
 are not distributed here. The hand-authored
 [level-loading](reference/LEVEL-LOADING.md) and
 [initialization](reference/PLAYLAYER-INIT.md) notes, plus the
-[milestones](evidence/MILESTONE-9.md), explain the reconstruction.
+[player initialization](reference/PLAYER-INIT.md),
+[player death](reference/PLAYER-DEATH.md),
+[level reset](reference/PLAYLAYER-RESET.md), and
+[teardown ownership](reference/LIFECYCLE-OWNERSHIP.md) notes, explain the
+reconstruction. See [Milestone 9](evidence/MILESTONE-9.md) for the initial
+publication and [Milestone 10](evidence/MILESTONE-10.md) for this pass.
 
 ## Contributing and rights
 
