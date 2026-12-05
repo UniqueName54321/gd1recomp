@@ -45,6 +45,7 @@ python3 "$tools/match.py" "$apk" "$@" --out "$build"
 diff -u -- "$root/evidence/arm-byte-matches.tsv" "$build/matches.tsv"
 diff -u -- "$root/evidence/frames-private-matches.tsv" "$build/frames/private-matches.tsv"
 diff -u -- "$root/evidence/init-private-matches.tsv" "$build/init-private-matches.tsv"
+diff -u -- "$root/evidence/completion-private-matches.tsv" "$build/completion-private-matches.tsv"
 
 # Pin suite summaries as well as their exit codes, so a skipped suite or a
 # removed case cannot pass solely by returning success.
@@ -102,6 +103,19 @@ run_suite 'PASS 20 ARM visual differential and 0 oracle-only cases' \
     --fixture "$build/visual_objects/gameplay.elf" --fixture "$build/visual_camera_effects/gameplay.elf" \
     --fixture "$build/gameplay.elf"
 
+run_suite 'PASS 6 ARM completion differential and 0 oracle-only cases' \
+    "$tools/check_completion.py" "$apk" --fixture "$build/complete_flow/gameplay.elf" \
+    --fixture "$build/end_portal/gameplay.elf"
+run_suite 'PASS: 14 original-vs-rebuilt end portal cases' \
+    "$tools/check_end_portal.py" "$apk" "$build/end_portal/gameplay.elf" \
+    --lifetime "$build/end_portal_lifetime/gameplay.elf"
+run_suite 'PASS 15 completion-screen differential cases (controlled Cocos/random collaborators)' \
+    "$tools/check_end_level_ui.py" "$apk" "$build/end_level_ui/gameplay.elf"
+run_suite 'PASS 27 ARM percentage, statistics and persistence differential cases' \
+    "$tools/check_completion_stats.py" "$apk" "$build/completion_stats/gameplay.elf"
+run_suite 'PASS 3 ARM level archive differential cases' \
+    "$tools/check_level_archive.py" "$apk" "$build/level_archive/gameplay.elf"
+
 python3 "$tools/check_init_trace.py" "$apk"
 python3 -m unittest discover -s "$tools" -p test_progress.py 2>&1 | tee "$tmp/tracker.log"
 grep -Eq '^Ran 9 tests? in ' "$tmp/tracker.log"
@@ -110,4 +124,4 @@ python3 "$tools/progress.py" "$apk" --matches "$build/matches.tsv" --check "$roo
 python3 "$tools/progress.py" "$apk" --matches "$build/matches.tsv" --json > "$tmp/progress.json"
 diff -u -- "$root/evidence/progress.json" "$tmp/progress.json"
 
-printf '\nRelease verified: matching rosters, 330 ARM differential cases (280 baseline + 50 visual), 9 tracker tests, static init trace, and both progress snapshots.\n'
+printf '\nRelease verified: matching rosters, 395 ARM differential cases (330 baseline + 65 completion), 9 tracker tests, static init trace, and both progress snapshots.\n'

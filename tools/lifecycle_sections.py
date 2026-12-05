@@ -6,20 +6,20 @@ ABI_VARIANTS = ("_ZN9PlayLayerC2Ev", "_ZN12PlayerObjectC2Ev", "_ZN12PlayerObject
 VTABLES = {"_ZTV9PlayLayer": 496, "_ZTV12PlayerObject": 808}
 
 
-def remove_scaffolding(path):
+def remove_scaffolding(path,variants=ABI_VARIANTS,vtables=VTABLES):
     text = path.read_text()
-    for symbol in ABI_VARIANTS:
+    for symbol in variants:
         section = re.compile(
             rf"(?ms)^\s*\.section\s+\.text\.{symbol},[^\n]*\n"
             rf".*?^\s*\.size\s+{symbol},[^\n]*$")
         text, count = section.subn("", text)
         if count != 1:
             raise ValueError(f"Expected one ABI-only variant: {symbol}")
-    for vtable, size in VTABLES.items():
+    for vtable, size in vtables.items():
         # Do not link fake virtual-method tables. Check their compiler-derived
         # extent before using the original address to resolve the GOT imports.
         pattern = (
-            rf"(?m)^\s*\.section\s+\.data\.rel\.ro\.{vtable},[^\n]+\n"
+            rf"(?m)^\s*\.section\s+\.data\.rel\.ro(?:\.{vtable})?,[^\n]+\n"
             rf"[\s\S]*?^\s*\.size\s+{vtable},\s*{size}\s*\n"
             rf"{vtable}:\n(?:\s*\.word[^\n]+\n){{{size//4}}}")
         text, count = re.subn(pattern, "\n", text)

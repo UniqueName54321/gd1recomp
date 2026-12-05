@@ -290,3 +290,46 @@ exact	0x001b8218	248	248	_ZN10GameObject14activateObjectEv	Section activation an
 exact	0x001b8310	160	160	_ZN10GameObject16deactivateObjectEv	Section deactivation and attached effects	
 exact	0x001b5b18	828	828	_ZN12PlayerObject13toggleFlyModeEb	Sprite, particle and streak changes entering or leaving flight	
 exact	0x00198d58	2464	2464	_ZN9PlayLayer12updateCameraEf	Per-frame camera follow, bounds, shake, parallax and ground tiling	
+exact	0x0021c2a4	156	156	_ZN11GJGameLevel14savePercentageEib	Clamp and store a better mode-specific record	
+exact	0x001a6178	320	320	_ZN11GameManager24reportPercentageForLevelEiib	Mode-specific level achievement dispatch	
+exact	0x00246040	12	12	_ZN16GameStatsManager4initEv	Statistics manager initialization leaf	
+exact	0x002465e4	66	66	_ZN16GameStatsManager10firstSetupEv	Allocate and retain the stats stores	
+exact	0x00246628	64	64	_ZN16GameStatsManager12encodeDataToEP13DS_Dictionary	Encode stats and completion stores	
+exact	0x00246668	96	96	_ZN16GameStatsManager10dataLoadedEP13DS_Dictionary	Load and retain the two stats stores	
+exact	0x002460c4	86	86	_ZN16GameStatsManager7getStatEPKc	Read a stored counter	
+exact	0x0024604c	120	120	_ZN16GameStatsManager13incrementStatEPKc	Increment counter and report achievement	
+exact	0x0024611c	804	804	_ZN16GameStatsManager16checkAchievementEPKc	Counter achievement percentage thresholds	
+exact	0x00246440	100	100	_ZN16GameStatsManager11getLevelKeyEib	Built-in and custom completion keys	
+exact	0x002464a4	110	110	_ZN16GameStatsManager17hasCompletedLevelEib	Read completion key presence	
+exact	0x00246514	208	208	_ZN16GameStatsManager14completedLevelEib	Record and count each first completion	
+exact	0x001956a4	860	860	_ZN9PlayLayer13levelCompleteEv	Mode gates, persistence and completion sequencing	
+exact	0x00195a00	1688	1688	_ZN9PlayLayer16showCompleteTextEv	Animated completion banner and result handoff	
+exact	0x001967a0	72	72	_ZN9PlayLayer12showEndLayerEv	Attach and show the result layer	
+exact	0x00196404	276	276	_ZN9PlayLayer11spawnCircleEv	Completion circle wave	
+exact	0x00196518	648	648	_ZN9PlayLayer13spawnFireworkEv	Completion firework particles	
+exact	0x00223858	736	736	_ZN15EndPortalObject4initEv	End portal graphics and particle initialization	
+exact	0x00223c20	604	604	_ZN15EndPortalObject13triggerObjectEv	End portal player path and deferred completion	
+exact	0x00223ea8	212	212	_ZN15EndPortalObject11setPositionERKN7cocos2d7CCPointE	End portal child and particle positioning	
+exact	0x00223f7c	540	540	_ZN15EndPortalObject10setVisibleEb	End portal viewport and visibility effects	
+exact	0x00196098	740	740	_ZN9PlayLayer18showCompleteEffectEv	Completion screen burst	
+exact	0x001b9618	180	180	_ZN10GameObject20createAndAddParticleEPKci	Particle creation and layer attachment	
+exact	0x00223bc8	42	42	_ZN7cocos2d15_ccBezierConfigC1Ev	Compiler-generated path aggregate constructor	
+exact	0x00223bf4	42	42	_ZN7cocos2d15_ccBezierConfigD1Ev	Compiler-generated path aggregate destructor	
+exact	0x00223700	80	80	_ZN15EndPortalObjectC1Ev	End portal complete-object constructor	
+exact	0x00223750	100	100	_ZN15EndPortalObjectD1Ev	End portal complete-object destructor	
+exact	0x002237b4	30	30	_ZN15EndPortalObjectD0Ev	End portal deleting destructor	
+exact	0x00249b6c	132	132	_ZN13EndLevelLayerC1Ev	Results layer complete-object constructor	
+exact	0x00249dd0	30	30	_ZN13EndLevelLayerD0Ev	Results layer deleting destructor	
+exact	0x00249d28	148	148	_ZN13EndLevelLayerD1Ev	Results layer complete-object destructor	
+exact	0x00249c80	148	148	_ZN13EndLevelLayerD2Ev	Results layer base-object destructor	
+exact	0x00249dbc	20	20	_ZThn296_N13EndLevelLayerD0Ev	Results layer deleting destructor adjustment thunk	
+exact	0x00249d14	20	20	_ZThn296_N13EndLevelLayerD1Ev	Results layer complete destructor adjustment thunk	
+exact	0x00249bf0	144	144	_ZN13EndLevelLayer6createEv	Results layer creation and autorelease	
+exact	0x00249df0	2644	2644	_ZN13EndLevelLayer11customSetupEv	Results panel initialization and counters	
+exact	0x0024a844	124	124	_ZN13EndLevelLayer10getEndTextEv	Original result announcement choice	
+exact	0x0024a8c0	280	280	_ZN13EndLevelLayer9showLayerEb	Immediate and animated results presentation	
+exact	0x0024a9d8	18	18	_ZN13EndLevelLayer9exitLayerEv	Results layer exit callback	
+exact	0x0024a9ec	148	148	_ZN13EndLevelLayer8onReplayEv	Results replay action	
+exact	0x0024aa80	52	52	_ZN13EndLevelLayer6onMenuEv	Results menu action	
+exact	0x0021c874	636	636	_ZN11GJGameLevel15encodeWithCoderEP13DS_Dictionary	Serialize the level and its saved progress	
+exact	0x0021c4c4	944	944	_ZN11GJGameLevel15createWithCoderEP13DS_Dictionary	Restore level fields and saved progress in original setter order	

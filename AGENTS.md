@@ -58,6 +58,14 @@ operation order, getter evaluation order, CCPoint temporaries and
 action callback adjustment in this path. The entry dispatch table is
 checked separately in its original non-executable section.
 
+Keep end-portal lifetime, completion flow, results UI, stats, and per-level
+archive ABI views isolated. Preserve callback order and virtual receiver
+adjustment. The result and achievement tables are checked as non-executable
+data; the stripped portal point helper has its own exact roster. Keep
+synthetic dictionary and Cocos collaborators in the test harnesses only.
+See [the completion milestone](evidence/MILESTONE-12.md) and
+[progress/stats notes](reference/PROGRESS-STATS.md) for scope and proof.
+
 ## Matching workflow
 
 1. Identify the exact mangled symbol, ELF address, mode, original byte count,
@@ -131,20 +139,23 @@ use that same fixture path for the differential harnesses.
 
 Do not promote an exact match merely because a positive control passes.
 Regression checks must preserve all existing exact verdicts (Milestone 5
-baseline: 229; Milestone 6: 238; Milestone 7: 246; v0.1.0: 259; Milestone 10: 278; Milestone 11: 291).
+baseline: 229; Milestone 6: 238; Milestone 7: 246; v0.1.0: 259; Milestone 10: 278; Milestone 11: 291; Milestone 12: 334).
 Rerun the 250 v0.1.0 ARM differential cases: 78 original motion/collision/level
 cases, 11 scene cases, 118 frame/tokenizer/equality cases, 5 full init
 cases, 10 scenery helper cases, and 28 audio lookup cases. Also rerun
 the 30 Milestone 10 player initialization, death/reset and ownership cases,
 plus the 50 Milestone 11 ARM cases: 20 camera/visibility/physics, 14 ship,
-9 object state and 7 gravity-overlay and shake cases (330 total). The harnesses compare independently compiled linked fixture
+9 object state and 7 gravity-overlay and shake cases (330 total).
+Milestone 12 adds 65 cases: 6 finish-flow, 14 portal, 15 results,
+27 percentage and statistics, and 3 level-archive cases (395 total).
+The harnesses compare independently compiled linked fixture
 overlays. Do not present cases run only on the original APK as
 differential successes. Run the
 nine tracker tests and static init verifier. Keep tests focused on observed
 1.0 behavior, including failure paths, lifetime and ownership, and the
 actual order of side effects. Identify what is only traced, original code
 used as an oracle, or mocked. Rerun from a clean archive extraction before
-publishing when practical. Track all seven verified stripped helpers
+publishing when practical. Track all eight verified stripped helpers
 separately from dynamic-symbol counts, and exclude jump-table bytes from
 executable totals.
 
@@ -161,8 +172,9 @@ executable totals.
   bytes. State the dynamic-symbol denominator, stripped/local blind spots,
   and the inclusion of in-symbol literal pools. Keep jump tables in
   non-executable sections out of executable-byte totals.
-- The M11 baseline is 54,936 / 352,222 RobTop-attributed executable symbol
-  span bytes (15.60%), up from 46,292 in M10 and 38,216 at v0.1.0. A generic matched symbol
+- The M12 baseline is 69,332 / 352,222 RobTop-attributed executable symbol
+  span bytes (19.68%), up from 54,936 in M11, 46,292 in M10 and 38,216 at
+  v0.1.0. A generic matched symbol
   such as `xComp` can remain unattributed. Do not change ownership or the
   denominator just to reach a coverage goal.
 - Distinguish original behavior observations, tracked translations and exact

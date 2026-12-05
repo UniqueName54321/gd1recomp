@@ -1,0 +1,14 @@
+PASS factory autorelease
+PASS factory failed init deletion
+PASS result text random remainder 0
+PASS result text random remainder 1
+PASS result text random remainder 2
+PASS result text random remainder 3
+PASS result text random remainder 4
+PASS immediate and animated show, replay, menu and base exit
+PASS setup practice=False elapsed=00:14 label_width=300
+PASS setup practice=False elapsed=01:01:10 label_width=600
+PASS setup practice=True elapsed=01:11 label_width=300
+PASS 15 completion-screen differential cases (controlled Cocos/random collaborators)
+
+Negative control: a temporary copy replaced the 100-unit button X offset with 101. The matcher reported a one-byte difference and the differential trace detected both button positions moving away from center.

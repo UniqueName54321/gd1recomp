@@ -16,6 +16,8 @@ INIT_PRIVATE = {
     "gd10_init_color4": (0x1928f1, 128),
 }
 
+COMPLETION_PRIVATE = {"gd10_end_point_add": (0x222e35, 68)}
+
 VALID = re.compile(r"[A-Za-z_][A-Za-z0-9_]*$")
 
 def split_table(path, label, section):
@@ -27,8 +29,11 @@ def split_table(path, label, section):
     end=text.index("\t.size\t"+label,start)
     body=text[start:end]
     rx=r"(?m)^\s*\.section\s+\.rodata(?:\s*[^\n]*)?$"
-    body,count=re.subn(rx,f'\n\t.section\t{section},"a",%progbits',body)
-    if count!=1:raise ValueError("Expected one GCC dispatch table; check case lowering")
+    sections=(section,) if isinstance(section,str) else tuple(section)
+    if len(re.findall(rx,body))!=len(sections):
+        raise ValueError(f"Unexpected GCC dispatch table count: {label}")
+    names=iter(sections)
+    body=re.sub(rx,lambda _:f'\n\t.section\t{next(names)},"a",%progbits',body)
     path.write_text(text[:start]+body+text[end:])
 
 def split_collision_table(path):
@@ -40,6 +45,8 @@ def split_collision_table(path):
 DATA_IMPORTS = {
     "gd10_init_zero": 0x54bdf0,
     "gd10_player_reset_point_zero": 0x54c360,
+    "gd10_end_empty_rect": 0x54d078,
+    "gd10_end_ui_zero": 0x54d654,
     "gd10_player_point_zero": 0x54c360,
     "gd10_player_rect_zero": 0x54c3a0,
     "gd10_chart_backOnTrack": 0x498190,
@@ -101,7 +108,8 @@ def place(ref, obj, out, assembler, linker):
     source = Elf(Path(obj).read_bytes())
     exports = {s[0]: s for s in ref.symbols(".dynsym") if s[0]}
     target = {name: s for name, s in exports.items() if s[3] == 2}
-    vtables = {name: exports[name] for name in ("_ZTV9PlayLayer", "_ZTV12PlayerObject")}
+    vtables = {name: exports[name] for name in ("_ZTV9PlayLayer", "_ZTV12PlayerObject",
+                                               "_ZTV13EndLevelLayer", "_ZTV15EndPortalObject")}
     target.update(vtables)
     # Stripped internal helper. The address is pinned to the verified APK.
     target["gd10_clock_seconds"]=("gd10_clock_seconds",0x1b1f6d,68,2,ref.names.index(".text"))
@@ -121,10 +129,11 @@ def place(ref, obj, out, assembler, linker):
         ("gd10_portal_float_color",0x222db5),("_ZNKSs4findEPKcj",0x417f28),("_ZNSsaSEPKc",0x419764),
     ):
         target[label]=(label,va,0,2,ref.names.index(".text"))
-    for label, (va, length) in INIT_PRIVATE.items():
+    for label, (va, length) in (INIT_PRIVATE | COMPLETION_PRIVATE).items():
         target[label]=(label,va,length,2,ref.names.index(".text"))
     for label,va in (("lrand48",0x118a74),("round",0x1186e4),("ceil",0x1181ec),
-                     ("qsort",0x11881c),("gd10_death_color4",0x1b17a5)):
+                     ("qsort",0x11881c),("gd10_death_color4",0x1b17a5),
+                     ("arc4random",0x11875c),("roundf",0x118c30),("gd10_end_ui_point_add",0x2492a1)):
         target[label]=(label,va,0,2,ref.names.index(".text"))
     data_sections={".rodata":0x45ae1c,".gd_jump_stat":0x4a13c0,".gd_collision_table":0x45addc,
                    ".gd_level_separator":0x4a1814,".gd_level_ring_frame":0x4a1480,
@@ -150,6 +159,70 @@ def place(ref, obj, out, assembler, linker):
                    ".gd_reset_practice_track":0x45aeb8, ".gd_death_explode_sound":0x45ae38,
                    ".gd_death_explode_particle":0x4a13c4, ".gd_visual_gravity_overlay":0x45ae24,
                    ".gd_enter_effect_table":0x45adfc,
+                   ".gd_level_archive_kCEK":0x4a8cc0,
+                   ".gd_level_archive_k1":0x4a8c64,
+                   ".gd_level_archive_k2":0x4a8c68,
+                   ".gd_level_archive_k3":0x4a8c6c,
+                   ".gd_level_archive_k4":0x4a8c70,
+                   ".gd_level_archive_k5":0x4a8c74,
+                   ".gd_level_archive_k6":0x4a8c78,
+                   ".gd_level_archive_k7":0x4a8c7c,
+                   ".gd_level_archive_k8":0x4a8c80,
+                   ".gd_level_archive_k9":0x4a8c84,
+                   ".gd_level_archive_k10":0x4a8c88,
+                   ".gd_level_archive_k11":0x4a8c8c,
+                   ".gd_level_archive_k12":0x4a8c90,
+                   ".gd_level_archive_k13":0x4a8c94,
+                   ".gd_level_archive_k14":0x4a8c98,
+                   ".gd_level_archive_k15":0x4a8c9c,
+                   ".gd_level_archive_k18":0x4a8ca0,
+                   ".gd_level_archive_k19":0x4a8ca4,
+                   ".gd_level_archive_k20":0x4a8ca8,
+                   ".gd_level_archive_k22":0x4a8cac,
+                   ".gd_level_archive_k23":0x4a8cb0,
+                   ".gd_level_archive_k21":0x4a8cb4,
+                   ".gd_level_archive_k16":0x4a8cb8,
+                   ".gd_level_archive_k17":0x4a8cbc,
+                   ".gd_finish_win":0x45ac64, ".gd_finish_test":0x45ac70,
+                   ".gd_finish_show_end":0x45acfc, ".gd_finish_firework":0x45acec, ".gd_finish_practice_frame":0x45ac8c,
+                   ".gd_finish_normal_frame":0x45aca8, ".gd_finish_particles":0x45acc4,
+                   ".gd_end_portal_frame":0x4a9208, ".gd_end_portal_particle":0x4a9224,
+                   ".gd_end_gradient_frame":0x4a923c, ".gd_end_square_frame":0x4a924c,
+                   ".gd_end_trigger_log":0x4a9260, ".gd_end_completion_sound":0x45acdc,
+                   ".gd_end_ui_text_table":0x4abd34,
+                   ".gd_end_ui_awesome":0x4abcf8, ".gd_end_ui_good":0x4abd04,
+                   ".gd_end_ui_well":0x4abd10, ".gd_end_ui_impressive":0x4abd1c,
+                   ".gd_end_ui_amazing":0x4abd28, ".gd_end_ui_blank_title":0x4abbf0,
+                   ".gd_end_ui_practice_complete":0x4abbf4, ".gd_end_ui_level_complete":0x4abc10,
+                   ".gd_end_ui_attempts_format":0x4abc2c, ".gd_end_ui_gold_font":0x4abc3c,
+                   ".gd_end_ui_jumps_format":0x4abc4c, ".gd_end_ui_short_time":0x4abc58,
+                   ".gd_end_ui_long_time":0x4abc64, ".gd_end_ui_time_format":0x4abc74,
+                   ".gd_end_ui_big_font":0x4abc80, ".gd_end_ui_practice_message":0x4abc8c,
+                   ".gd_end_ui_replay_button":0x4abccc, ".gd_end_ui_menu_button":0x4abce4,
+                   ".gd_stats_normal_table":0x45bac4, ".gd_stats_practice_table":0x45bae4,
+                   ".gd_stats_practiceImproved":0x4a8c08, ".gd_stats_normalImproved":0x4a8c28,
+                   ".gd_stats_integerFormat":0x4ab800, ".gd_stats_customLevelFormat":0x4ab88c,
+                   ".gd_stats_normalLevelFormat":0x4ab894, ".gd_stats_statCustomCompleted":0x4ab7d8,
+                   ".gd_stats_statNormalCompleted":0x4ab7d0, ".gd_stats_statsKey":0x4ab89c,
+                   ".gd_stats_completedKey":0x4ab8a8, ".gd_stats_custom01":0x4ab804,
+                   ".gd_stats_custom02":0x4ab81c, ".gd_stats_jump01":0x4ab834,
+                   ".gd_stats_jump02":0x4ab848, ".gd_stats_attempt01":0x4ab85c,
+                   ".gd_stats_attempt02":0x4ab874,
+                   ".gd_stats_level01Normal":0x45b974,
+                   ".gd_stats_level02Normal":0x45b98c,
+                   ".gd_stats_level03Normal":0x45b9a4,
+                   ".gd_stats_level04Normal":0x45b9bc,
+                   ".gd_stats_level05Normal":0x45b9d4,
+                   ".gd_stats_level06Normal":0x45b9ec,
+                   ".gd_stats_level07Normal":0x45ba04,
+                   ".gd_stats_level01Practice":0x45ba1c,
+                   ".gd_stats_level02Practice":0x45ba34,
+                   ".gd_stats_level03Practice":0x45ba4c,
+                   ".gd_stats_level04Practice":0x45ba64,
+                   ".gd_stats_level05Practice":0x45ba7c,
+                   ".gd_stats_level06Practice":0x45ba94,
+                   ".gd_stats_level07Practice":0x45baac,
+
                    ".gd_player_primary_format":0x4a1338, ".gd_player_secondary_format":0x4a134c,
                    ".gd_player_ship_frame":0x4a1364, ".gd_player_drag_effect":0x4a1374,
                    ".gd_player_ship_drag_effect":0x4a1388, ".gd_player_land_effect":0x4a13a0,
@@ -234,9 +307,11 @@ def place(ref, obj, out, assembler, linker):
             if length!=32:raise ValueError("Expected eight collision dispatch entries")
             (out/"collision-table-verdict.txt").write_text(
                 ("exact" if actual==original else "translated")+"\n")
-        elif data == ".gd_enter_effect_table":
-            if length != 32 or actual != original:
-                raise ValueError("Original eight-entry visual effect table differs")
+        elif data in (".gd_enter_effect_table", ".gd_stats_normal_table",
+                      ".gd_stats_practice_table", ".gd_end_ui_text_table"):
+            count=6 if data==".gd_end_ui_text_table" else 8
+            if length != count*4 or actual != original:
+                raise ValueError(f"Original {count}-entry dispatch table differs: {data}")
         elif actual!=original:raise ValueError("Data differs from the APK: "+data)
     linked={s[0]:s for s in elf.symbols(".symtab") if s[0] in rebuilt}
     for name,sym in linked.items():

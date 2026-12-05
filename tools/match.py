@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 from elf32 import Elf, apk_lib
-from place_gameplay import INIT_PRIVATE, place, split_collision_table, split_table
+from place_gameplay import COMPLETION_PRIVATE, INIT_PRIVATE, place, split_collision_table, split_table
 from place_frames import place_frames
 from lifecycle_sections import remove_scaffolding
 
@@ -72,26 +72,35 @@ def main():
     prefix=[a.qemu_i386] if a.qemu_i386 else []
     if a.i386_loader:prefix.extend([a.i386_loader,"--library-path",a.i386_libdir])
     if not compiler.is_file():p.error(f"Compiler not found: {compiler}")
-    bundles=("accessors","logic","gameplay","level","scene","frames","init_entry","init_local","init_audio","play_init","init_helpers","init_factories","lifecycle_owners","play_reset","player_death","player_init","visual_camera_effects","ship_visual","visual_objects","camera")
+    bundles=("accessors","logic","gameplay","level","scene","frames","init_entry","init_local","init_audio","play_init","init_helpers","init_factories","lifecycle_owners","play_reset","player_death","player_init","visual_camera_effects","ship_visual","visual_objects","camera","completion_stats","complete_flow","end_portal","end_portal_lifetime","end_level_ui","level_archive")
     tables={}
     placed_functions=set()
     for name in bundles:
         cpp=root/f"src/{name}.cpp"
         if not cpp.is_file():p.error(f"Missing C++ source: {cpp.name}")
         asm=a.out/f"{name}.s";obj=a.out/f"{name}.o"
-        sections=["-ffunction-sections"] if name in ("gameplay","level","scene","frames","init_entry","init_local","init_audio","play_init","init_helpers","init_factories","lifecycle_owners","play_reset","player_death","player_init","visual_camera_effects","ship_visual","visual_objects","camera") else []
+        sections=["-ffunction-sections"] if name in ("gameplay","level","scene","frames","init_entry","init_local","init_audio","play_init","init_helpers","init_factories","lifecycle_owners","play_reset","player_death","player_init","visual_camera_effects","ship_visual","visual_objects","camera","completion_stats","complete_flow","end_portal","end_portal_lifetime","end_level_ui","level_archive") else []
         common=prefix+[compiler,"-quiet",*arm_flags,"-mthumb","-mfpu=vfp","-mbionic",
                        "-fPIC","-O0","-fomit-frame-pointer","-fno-exceptions","-fno-rtti",
                        "-fno-unwind-tables",*sections]
         deferred=["-fstack-protector","--param","ssp-buffer-size=4096"]
         profile=[] if name in ("accessors","logic","gameplay") else deferred
-        if name in ("init_helpers","play_init","lifecycle_owners","play_reset","player_init","visual_camera_effects","ship_visual","camera"):
+        if name in ("init_helpers","play_init","lifecycle_owners","play_reset","player_init","visual_camera_effects","ship_visual","camera","completion_stats","complete_flow","end_portal","end_portal_lifetime","end_level_ui","level_archive"):
             profile=profile+["-mtune=xscale"]  # instruction selection, same ARMv5TE ISA
-        if name=="lifecycle_owners":
+        if name in ("lifecycle_owners","end_portal_lifetime"):
             profile=profile+["-fdata-sections"]  # isolate vtable shape scaffolding
         run(common+profile+["-o",asm,cpp])
         if name=="lifecycle_owners":
             remove_scaffolding(asm)
+        if name=="end_portal_lifetime":
+            remove_scaffolding(asm,("_ZN15EndPortalObjectC2Ev","_ZN15EndPortalObjectD2Ev"),
+                                {"_ZTV15EndPortalObject":732})
+        if name=="end_level_ui":
+            remove_scaffolding(asm,(),{"_ZTV13EndLevelLayer":576})
+            split_table(asm,"_ZN13EndLevelLayer10getEndTextEv",".gd_end_ui_text_table")
+        if name=="completion_stats":
+            split_table(asm,"_ZN11GameManager24reportPercentageForLevelEiib",
+                        (".gd_stats_normal_table",".gd_stats_practice_table"))
         if name=="gameplay":
             stack_asm=a.out/"gameplay-stack.s"
             # Deferred stack slots without instrumentation. Keep the compiler's
@@ -116,9 +125,9 @@ def main():
         if name == "init_audio":
             split_table(asm,"_ZN10LevelTools16getAudioFileNameEi",".gd_init_filename_table")
             split_table(asm,"_ZN10LevelTools14getAudioStringEi",".gd_init_chart_table")
-        if name in ("level","scene","init_entry","init_audio","init_local","play_init","init_helpers","init_factories","play_reset","player_death","player_init","visual_camera_effects","ship_visual","visual_objects","camera"):discard_abi_only_constructors(asm)
+        if name in ("level","scene","init_entry","init_audio","init_local","play_init","init_helpers","init_factories","play_reset","player_death","player_init","visual_camera_effects","ship_visual","visual_objects","camera","completion_stats","complete_flow","end_portal","end_level_ui","level_archive"):discard_abi_only_constructors(asm)
         run([a.assembler,*arm_flags,"-meabi=5","-o",obj,asm])
-        if name in ("gameplay","level","scene","frames","init_entry","init_local","init_audio","play_init","init_helpers","init_factories","lifecycle_owners","play_reset","player_death","player_init","visual_camera_effects","ship_visual","visual_objects","camera"):
+        if name in ("gameplay","level","scene","frames","init_entry","init_local","init_audio","play_init","init_helpers","init_factories","lifecycle_owners","play_reset","player_death","player_init","visual_camera_effects","ship_visual","visual_objects","camera","completion_stats","complete_flow","end_portal","end_portal_lifetime","end_level_ui","level_archive"):
             fixture_out=a.out if name=="gameplay" else a.out/name
             fixture_out.mkdir(exist_ok=True)
             fixture=(place_frames if name=="frames" else place)(ref,obj,fixture_out,a.assembler,a.linker)
@@ -141,34 +150,36 @@ def main():
         for sym in elf.symbols(".symtab"):tables[sym[0]]=(elf,sym)
     original={s[0]:s for s in ref.symbols(".dynsym")}
     targets=[]
-    for name in ("candidates.tsv","logic.tsv","gameplay.tsv","physics-candidates.tsv","level-candidates.tsv","frames.tsv","init-entry.tsv","lifecycle.tsv","visual.tsv"):
+    for name in ("candidates.tsv","logic.tsv","gameplay.tsv","physics-candidates.tsv","level-candidates.tsv","frames.tsv","init-entry.tsv","lifecycle.tsv","visual.tsv","completion.tsv"):
         f=root/"src"/name
         rows=[line.split("\t") for line in f.read_text().splitlines()]
         targets.extend(rows)
     if len({symbol for symbol,_ in targets})!=len(targets):
         raise ValueError("Duplicate symbol in verification manifests")
     private_rows=[]
-    for symbol, (va, size) in INIT_PRIVATE.items():
+    for symbol, (va, size) in (INIT_PRIVATE | COMPLETION_PRIVATE).items():
         built, sym=tables[symbol]
         actual=built.body(sym)
         expected=ref.span(va&~1,size,ref.names.index(".text"))
         exact=(sym[1]==va and actual==expected)
         difference=next((i for i,(r,o) in enumerate(zip(expected,actual)) if r!=o),min(len(expected),len(actual)))
         private_rows.append(("exact" if exact else "different", f"0x{va&~1:08x}", size, len(actual), symbol, "" if exact else difference))
-    with (a.out/"init-private-matches.tsv").open("w", encoding="utf-8", newline="") as f:
-        w=csv.writer(f, delimiter="\t", lineterminator="\n")
-        w.writerow(["status","apk_address","apk_bytes","built_bytes","symbol","first_difference"])
-        w.writerows(private_rows)
-    if unlisted:=placed_functions-INIT_PRIVATE.keys()-{symbol for symbol,_ in targets}:
+    for filename,roster in (("init-private-matches.tsv",INIT_PRIVATE),
+                            ("completion-private-matches.tsv",COMPLETION_PRIVATE)):
+        with (a.out/filename).open("w", encoding="utf-8", newline="") as f:
+            w=csv.writer(f, delimiter="\t", lineterminator="\n")
+            w.writerow(["status","apk_address","apk_bytes","built_bytes","symbol","first_difference"])
+            w.writerows(row for row in private_rows if row[4] in roster)
+    if unlisted:=placed_functions-INIT_PRIVATE.keys()-COMPLETION_PRIVATE.keys()-{symbol for symbol,_ in targets}:
         raise ValueError(f"Missing verification manifest entries: {sorted(unlisted)}")
     # Lock coverage by identity as well as count; a new match cannot replace
-    # a regressed or omitted Milestone 10 match.
-    baseline_path=root/"evidence/arm-byte-matches-milestone-10.tsv"
+    # a regressed or omitted Milestone 11 match.
+    baseline_path=root/"evidence/arm-byte-matches-milestone-11.tsv"
     with baseline_path.open(encoding="utf-8",newline="") as old:
         baseline={r["symbol"]:(r["apk_address"],int(r["apk_bytes"]))
                   for r in csv.DictReader(old,delimiter="\t") if r["status"]=="exact"}
-    if len(baseline)!=278:
-        raise ValueError("The Milestone 10 baseline must contain 278 exact symbols")
+    if len(baseline)!=291:
+        raise ValueError("The Milestone 11 baseline must contain 291 exact symbols")
     verified={}
     tally={}
     with (a.out/"matches.tsv").open("w",encoding="utf-8",newline="") as f:
@@ -188,14 +199,14 @@ def main():
             tally[status]=tally.get(status,0)+1
             w.writerow([status,f"0x{src[1]&~1:08x}",len(expect),len(actual),symbol,method,difference])
     if regressions := sorted(n for n,v in baseline.items() if verified.get(n)!=v):
-        raise ValueError(f"Milestone 10 regressions: {regressions}")
+        raise ValueError(f"Milestone 11 regressions: {regressions}")
     # The eight relocated offsets are part of the original collision
     # control flow. Comparing the dispatcher body alone is insufficient.
     collision_table=(a.out/"collision-table-verdict.txt").read_text().strip()
     if collision_table!="exact":
         raise ValueError("Collision dispatch table differs from the APK")
     print(tally)
-    print("Stripped init helpers:",sum(row[0]=="exact" for row in private_rows),"/",len(private_rows))
+    print("Stripped init/completion helpers:",sum(row[0]=="exact" for row in private_rows),"/",len(private_rows))
     return int(tally.get("different",0)+tally.get("missing",0)!=0 or any(row[0]!="exact" for row in private_rows))
 
 if __name__=="__main__":
