@@ -402,3 +402,37 @@ exact	0x001ca0dc	100	100	_ZN10PauseLayer6onQuitEv	PauseLayer::onQuit()
 exact	0x001ca140	20	20	_ZThn304_N10PauseLayer14keyBackClickedEv	non-virtual thunk to PauseLayer::keyBackClicked()	
 exact	0x001ca154	8	8	_ZN10PauseLayer14keyBackClickedEv	PauseLayer::keyBackClicked()	
 exact	0x00222c0c	48	48	_ZN10RingObject11resetObjectEv	Clear consumption and reset ring presentation	
+exact	0x001b26f8	124	124	_ZN10GameObjectC2Ev	GameObject::GameObject() [base constructor]	
+exact	0x001b7918	192	192	_ZN10GameObjectD2Ev	GameObject::~GameObject() [base destructor]	
+exact	0x001b79d8	192	192	_ZN10GameObjectD1Ev	GameObject::~GameObject() [complete destructor]	
+exact	0x001b7a98	30	30	_ZN10GameObjectD0Ev	GameObject::~GameObject() [deleting destructor]	
+exact	0x001b7b48	124	124	_ZN10GameObjectC1Ev	GameObject::GameObject() [complete constructor]	
+exact	0x001b7c44	616	616	_ZN10GameObject4initEPKc	GameObject::init(char const*)	
+exact	0x001b83bc	1228	1228	_ZN10GameObject11customSetupEv	GameObject::customSetup()	
+exact	0x001b8888	1720	1720	_ZN10GameObject18setupTypeFromFrameEPKc	GameObject::setupTypeFromFrame(char const*)	
+exact	0x001b7eac	244	244	_ZN10GameObject7addGlowEv	GameObject::addGlow()	
+exact	0x001b8f40	448	448	_ZN10GameObject14customScaleModEPKc	GameObject::customScaleMod(char const*)	
+exact	0x001b9224	300	300	_ZN10GameObject11setPositionERKN7cocos2d7CCPointE	GameObject::setPosition(cocos2d::CCPoint const&)	
+exact	0x001b9350	110	110	_ZN10GameObject11setRotationEf	GameObject::setRotation(float)	
+exact	0x001b93c0	136	136	_ZN10GameObject8setFlipXEb	GameObject::setFlipX(bool)	
+exact	0x001b9448	136	136	_ZN10GameObject8setFlipYEb	GameObject::setFlipY(bool)	
+exact	0x001832c0	104	104	_ZN12CCCircleWaveD2Ev	CCCircleWave::~CCCircleWave() [base destructor]	
+exact	0x00183328	104	104	_ZN12CCCircleWaveD1Ev	CCCircleWave::~CCCircleWave() [complete destructor]	
+exact	0x00183390	30	30	_ZN12CCCircleWaveD0Ev	CCCircleWave::~CCCircleWave() [deleting destructor]	
+exact	0x001833e8	56	56	_ZN12CCCircleWaveC1Ev	CCCircleWave::CCCircleWave() [complete constructor]	
+exact	0x00183420	150	150	_ZN12CCCircleWave6createEfffb	CCCircleWave::create(float, float, float, bool)	
+exact	0x001834b8	496	496	_ZN12CCCircleWave4initEfffb	CCCircleWave::init(float, float, float, bool)	
+exact	0x001836a8	116	116	_ZN12CCCircleWave9baseSetupEf	CCCircleWave::baseSetup(float)	
+exact	0x00222868	80	80	_ZN10RingObjectC1Ev	RingObject::RingObject() [complete constructor]	
+exact	0x002228b8	100	100	_ZN10RingObjectD1Ev	RingObject::~RingObject() [complete destructor]	
+exact	0x0022291c	30	30	_ZN10RingObjectD0Ev	RingObject::~RingObject() [deleting destructor]	
+exact	0x0022293c	128	128	_ZN10RingObject6createEPKc	RingObject::create(char const*)	
+exact	0x002229bc	82	82	_ZN10RingObject4initEPKc	RingObject::init(char const*)	
+exact	0x00222a10	12	12	_ZN10RingObject12updateColorsEN7cocos2d10_ccColor3BE	RingObject::updateColors(cocos2d::_ccColor3B)	
+exact	0x00222a1c	24	24	_ZN10RingObject11setPositionERKN7cocos2d7CCPointE	RingObject::setPosition(cocos2d::CCPoint const&)	
+exact	0x00222a34	34	34	_ZN10RingObject10setVisibleEb	RingObject::setVisible(bool)	
+exact	0x00222a58	40	40	_ZN10RingObject16triggerActivatedEv	RingObject::triggerActivated()	
+exact	0x00222a80	184	184	_ZN10RingObject13powerOnObjectEv	RingObject::powerOnObject()	
+exact	0x00222b38	44	44	_ZN10RingObject14powerOffObjectEv	RingObject::powerOffObject()	
+exact	0x00222b64	168	168	_ZN10RingObject11spawnCircleEv	RingObject::spawnCircle()	
+exact	0x00222c3c	88	88	_ZN10RingObject8setScaleEf	RingObject::setScale(float)	

@@ -1,9 +1,9 @@
 # gd1recomp
 
-**21.28% of RobTop-attributed executable symbol bytes match exactly**
+**23.15% of RobTop-attributed executable symbol bytes match exactly**
 
-74,936 of 352,222 tracked bytes across 392 RobTop function entries. Across
-all domains, the verifier reports 403 exact symbols, with eight
+81,550 of 352,222 tracked bytes across 419 RobTop function entries. Across
+all domains, the verifier reports 437 exact symbols, with eight
 additional stripped helpers verified separately.
 
 gd1recomp is an unofficial, matching C++ reconstruction of the original
@@ -39,6 +39,11 @@ restore, automatic placement rules, marker ownership, and practice HUD and
 pause controls. Checkpoints save selected player and scenery fields, not
 the entire scene. The original delayed ship checkpoint and its marker
 cleanup are preserved.
+
+[Milestone 14](evidence/MILESTONE-14.md) matches GameObject construction,
+frame- and ID-specific setup, collision modifiers, attached sprite
+transforms and glow, RingObject, and circle-wave helpers. The original
+record parser's behavior on rejected frames is preserved.
 
 Many collaborators remain imports, including parts of the Cocos engine,
 visual effects and audio backends, the JNI bridge, and the final
@@ -95,7 +100,7 @@ install QEMU user mode and an i386 glibc runtime and append:
 Adjust those paths for your distribution. Use `--assembler` and `--linker`
 to override the ARM binutils paths. The release checker creates a fresh
 temporary build, verifies the exact and stripped match lists, and runs
-458 ARM differential cases (395 preserved plus 63 practice cases),
+669 ARM differential cases (458 preserved plus 211 object construction cases),
 nine progress tests, and the static initializer check. It also checks both coverage
 snapshots. The ARM tests execute original and
 recompiled routines on the same inputs, with controlled collaborators for
@@ -144,6 +149,11 @@ The practice pass has notes on [checkpoint ownership](reference/CHECKPOINTS.md),
 [automatic placement and restore](reference/PRACTICE-FLOW.md), and
 [HUD and pause behavior](reference/PRACTICE-RESTORE.md). See the
 [v0.2.0 release notes](evidence/RELEASE-v0.2.0.md) for Milestones 10–13.
+
+The object-construction pass is documented in [object flow](reference/OBJECT-FLOW.md),
+[initialization](reference/OBJECT-INIT.md), [numeric and frame setup](reference/OBJECT-SETUP.md),
+[transforms and hitboxes](reference/OBJECT-TRANSFORMS.md), and
+[specialized objects](reference/OBJECT-SPECIAL.md).
 
 ## Contributing and rights
 

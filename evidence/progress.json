@@ -9,15 +9,15 @@
       "functions_total": 8820
     },
     "game": {
-      "executable_bytes_exact": 74936,
+      "executable_bytes_exact": 81550,
       "executable_bytes_total": 352222,
-      "functions_exact": 392,
+      "functions_exact": 419,
       "functions_total": 1661
     },
     "unknown": {
-      "executable_bytes_exact": 92,
+      "executable_bytes_exact": 1148,
       "executable_bytes_total": 168256,
-      "functions_exact": 1,
+      "functions_exact": 8,
       "functions_total": 1328
     }
   },
@@ -28,9 +28,9 @@
     ".plt": 3356,
     ".text": 3331400
   },
-  "match_report_sha256": "308a1ac83260ceee5d803d621eec345c81512f64e40610e532c0825d6b22dc7d",
+  "match_report_sha256": "8bfca1659f98ade9f73ddc82b1ca0c117f3422d1bb391d3b6ae8255f0b4675cf",
   "matcher_rows": {
-    "exact": 403
+    "exact": 437
   },
   "native_sha256": "cd0a4e90b41421767c80f22014bcaf962d4160ef7368d04fff278585c73acffe",
   "overlapping_mixed_domain_bytes": 0,

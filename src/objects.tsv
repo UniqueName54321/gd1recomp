@@ -1,0 +1,34 @@
+_ZN10GameObjectC2Ev	GameObject::GameObject() [base constructor]
+_ZN10GameObjectD2Ev	GameObject::~GameObject() [base destructor]
+_ZN10GameObjectD1Ev	GameObject::~GameObject() [complete destructor]
+_ZN10GameObjectD0Ev	GameObject::~GameObject() [deleting destructor]
+_ZN10GameObjectC1Ev	GameObject::GameObject() [complete constructor]
+_ZN10GameObject4initEPKc	GameObject::init(char const*)
+_ZN10GameObject11customSetupEv	GameObject::customSetup()
+_ZN10GameObject18setupTypeFromFrameEPKc	GameObject::setupTypeFromFrame(char const*)
+_ZN10GameObject7addGlowEv	GameObject::addGlow()
+_ZN10GameObject14customScaleModEPKc	GameObject::customScaleMod(char const*)
+_ZN10GameObject11setPositionERKN7cocos2d7CCPointE	GameObject::setPosition(cocos2d::CCPoint const&)
+_ZN10GameObject11setRotationEf	GameObject::setRotation(float)
+_ZN10GameObject8setFlipXEb	GameObject::setFlipX(bool)
+_ZN10GameObject8setFlipYEb	GameObject::setFlipY(bool)
+_ZN12CCCircleWaveD2Ev	CCCircleWave::~CCCircleWave() [base destructor]
+_ZN12CCCircleWaveD1Ev	CCCircleWave::~CCCircleWave() [complete destructor]
+_ZN12CCCircleWaveD0Ev	CCCircleWave::~CCCircleWave() [deleting destructor]
+_ZN12CCCircleWaveC1Ev	CCCircleWave::CCCircleWave() [complete constructor]
+_ZN12CCCircleWave6createEfffb	CCCircleWave::create(float, float, float, bool)
+_ZN12CCCircleWave4initEfffb	CCCircleWave::init(float, float, float, bool)
+_ZN12CCCircleWave9baseSetupEf	CCCircleWave::baseSetup(float)
+_ZN10RingObjectC1Ev	RingObject::RingObject() [complete constructor]
+_ZN10RingObjectD1Ev	RingObject::~RingObject() [complete destructor]
+_ZN10RingObjectD0Ev	RingObject::~RingObject() [deleting destructor]
+_ZN10RingObject6createEPKc	RingObject::create(char const*)
+_ZN10RingObject4initEPKc	RingObject::init(char const*)
+_ZN10RingObject12updateColorsEN7cocos2d10_ccColor3BE	RingObject::updateColors(cocos2d::_ccColor3B)
+_ZN10RingObject11setPositionERKN7cocos2d7CCPointE	RingObject::setPosition(cocos2d::CCPoint const&)
+_ZN10RingObject10setVisibleEb	RingObject::setVisible(bool)
+_ZN10RingObject16triggerActivatedEv	RingObject::triggerActivated()
+_ZN10RingObject13powerOnObjectEv	RingObject::powerOnObject()
+_ZN10RingObject14powerOffObjectEv	RingObject::powerOffObject()
+_ZN10RingObject11spawnCircleEv	RingObject::spawnCircle()
+_ZN10RingObject8setScaleEf	RingObject::setScale(float)

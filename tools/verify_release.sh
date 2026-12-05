@@ -135,6 +135,24 @@ run_suite 'PASS 7 ARM practice object state differential cases' \
 run_suite 'PASS 6 ARM practice pause overlay control differential cases' \
     "$tools/check_practice_ui.py" "$apk" "$build/practice_ui/gameplay.elf"
 
+run_suite '6 ARM object-init differentials passed' \
+    "$tools/check_object_init.py" "$apk" "$build/object_init/gameplay.elf" "$build/level/gameplay.elf"
+run_suite '134 ARM object-setup differential cases passed' \
+    "$tools/check_object_setup.py" "$apk" "$build/object_setup/gameplay.elf"
+run_suite 'PASS 31 ARM object transform, collision modifier and glow differential cases' \
+    "$tools/check_object_transform.py" "$apk" "$build/object_transform/gameplay.elf"
+run_suite '14 ARM ring presentation cases passed' \
+    "$tools/check_object_special.py" "$apk" "$build/object_special/gameplay.elf" \
+    --reset-fixture "$build/practice_objects/gameplay.elf"
+run_suite '7 ARM circle-wave cases passed' \
+    "$tools/check_object_special_wave.py" "$apk" "$build/object_special_wave/gameplay.elf"
+run_suite 'PASS 19 ARM object-flow differential and 0 oracle-only cases' \
+    "$tools/check_object_flow.py" "$apk" --fixture "$build/level/gameplay.elf" \
+    --fixture "$build/frames/frames.elf" --fixture "$build/gameplay.elf" \
+    --fixture "$build/practice_objects/gameplay.elf" --fixture "$build/object_transform/gameplay.elf" \
+    --fixture "$build/object_setup/gameplay.elf" --fixture "$build/object_init/gameplay.elf" \
+    --fixture "$build/object_special/gameplay.elf"
+
 python3 "$tools/check_init_trace.py" "$apk"
 python3 -m unittest discover -s "$tools" -p test_progress.py 2>&1 | tee "$tmp/tracker.log"
 grep -Eq '^Ran 9 tests? in ' "$tmp/tracker.log"
@@ -143,4 +161,4 @@ python3 "$tools/progress.py" "$apk" --matches "$build/matches.tsv" --check "$roo
 python3 "$tools/progress.py" "$apk" --matches "$build/matches.tsv" --json > "$tmp/progress.json"
 diff -u -- "$root/evidence/progress.json" "$tmp/progress.json"
 
-printf '\nRelease verified: matching rosters, 458 ARM differential cases (395 baseline + 63 practice), 9 tracker tests, static init trace, and both progress snapshots.\n'
+printf '\nRelease verified: matching rosters, 669 ARM differential cases (458 baseline + 211 object construction), 9 tracker tests, static init trace, and both progress snapshots.\n'

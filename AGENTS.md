@@ -74,6 +74,14 @@ Milestone 12 entries by identity and span. Keep object presentation
 membership separate from trigger consumption. See
 [the practice flow](reference/PRACTICE-FLOW.md).
 
+The object construction pass keeps lifetime, numeric and frame setup,
+transforms, ring, and circle-wave ABI shapes in separate bundles. Check
+compiler-generated setup and glow tables independently; they are
+non-executable and do not add coverage. Preserve the two setup paths,
+sprite ownership order, hardcoded dimensions and original malformed-input
+behavior. Treat unrelated engine calls as dependencies, not replacement
+production code. See [the object flow](reference/OBJECT-FLOW.md).
+
 ## Matching workflow
 
 1. Identify the exact mangled symbol, ELF address, mode, original byte count,
@@ -147,7 +155,7 @@ use that same fixture path for the differential harnesses.
 
 Do not promote an exact match merely because a positive control passes.
 Regression checks must preserve all existing exact verdicts (Milestone 5
-baseline: 229; Milestone 6: 238; Milestone 7: 246; v0.1.0: 259; Milestone 10: 278; Milestone 11: 291; Milestone 12: 334; Milestone 13: 403).
+baseline: 229; Milestone 6: 238; Milestone 7: 246; v0.1.0: 259; Milestone 10: 278; Milestone 11: 291; Milestone 12: 334; Milestone 13 / v0.2.0: 403; Milestone 14: 437).
 Rerun the 250 v0.1.0 ARM differential cases: 78 original motion/collision/level
 cases, 11 scene cases, 118 frame/tokenizer/equality cases, 5 full init
 cases, 10 scenery helper cases, and 28 audio lookup cases. Also rerun
@@ -158,7 +166,8 @@ Milestone 12 adds 65 cases: 6 finish-flow, 14 portal, 15 results,
 27 percentage and statistics, and 3 level-archive cases (395 total).
 Milestone 13 adds 63 cases (458 total), distributed across checkpoint
 capture/ownership, integrated practice flow, automatic policy and timer,
-HUD and pause/resume, object state, and pause overlay controls.
+HUD and pause/resume, object state, and pause overlay controls. Milestone 14 adds 211 initialization,
+setup, transform, ring/effect, and object-flow cases (669 total).
 The harnesses compare independently compiled linked fixture
 overlays. Do not present cases run only on the original APK as
 differential successes. Run the
@@ -183,9 +192,9 @@ executable totals.
   bytes. State the dynamic-symbol denominator, stripped/local blind spots,
   and the inclusion of in-symbol literal pools. Keep jump tables in
   non-executable sections out of executable-byte totals.
-- The M13 baseline is 74,936 / 352,222 RobTop-attributed executable symbol
-  span bytes (21.28%), up from 69,332 in M12, 54,936 in M11, 46,292 in
-  M10 and 38,216 at v0.1.0. A generic matched symbol
+- The current baseline is 81,550 / 352,222 RobTop-attributed executable
+  symbol span bytes (23.15%), up from 74,936 in v0.2.0 (Milestone 13),
+  69,332 in M12, 54,936 in M11, 46,292 in M10 and 38,216 at v0.1.0. A generic matched symbol
   such as `xComp` can remain unattributed. Do not change ownership or the
   denominator just to reach a coverage goal.
 - Distinguish original behavior observations, tracked translations and exact
@@ -209,5 +218,5 @@ compiled artifacts, executable versions of fixtures, or the contents
 of a local APK. The public tree omits bulk binary-derived export files.
 Keep release coverage mechanically tied to verified code and unchanged
 ownership rules. `./tools/verify_release.sh` exercises the complete
-current regression gate from an isolated build directory. The original
-publication stays available under the immutable `v0.1.0` tag.
+current regression gate from an isolated build directory. The two
+publications stay available under the immutable `v0.1.0` and `v0.2.0` tags.

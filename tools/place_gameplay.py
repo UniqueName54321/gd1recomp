@@ -46,6 +46,7 @@ DATA_IMPORTS = {
     "gd10_init_zero": 0x54bdf0,
     "gd10_player_reset_point_zero": 0x54c360,
     "gd10_end_empty_rect": 0x54d078,
+    "gd10_object_serial": 0x54c498,
     "gd10_practice_ui_black": 0x4a2860,
     "gd10_end_ui_zero": 0x54d654,
     "gd10_player_point_zero": 0x54c360,
@@ -111,7 +112,8 @@ def place(ref, obj, out, assembler, linker):
     target = {name: s for name, s in exports.items() if s[3] == 2}
     vtables = {name: exports[name] for name in ("_ZTV9PlayLayer", "_ZTV12PlayerObject",
                                                "_ZTV13EndLevelLayer", "_ZTV15EndPortalObject",
-                                               "_ZTV16CheckpointObject", "_ZTV10PauseLayer")}
+                                               "_ZTV16CheckpointObject", "_ZTV10PauseLayer",
+                                               "_ZTV10GameObject", "_ZTV10RingObject", "_ZTV12CCCircleWave")}
     target.update(vtables)
     # Stripped internal helper. The address is pinned to the verified APK.
     target["gd10_clock_seconds"]=("gd10_clock_seconds",0x1b1f6d,68,2,ref.names.index(".text"))
@@ -121,6 +123,7 @@ def place(ref, obj, out, assembler, linker):
     # Stripped C++ runtime and translation-unit-local game helpers needed by
     # level loading. These labels are placement information, never code.
     for label,va in (
+        ("_ZNSsC1Ev",0x417670),("gd10_object_random",0x1b6fc9),
         ("_ZNSaIcEC1Ev",0x3f1f20),("_ZNSaIcED1Ev",0x3f1f30),
         ("_ZNSsC1EPKcRKSaIcE",0x4181d0),("_ZNSsC1ERKSs",0x418e88),
         ("_ZNSsD1Ev",0x418550),("_ZNKSs5c_strEv",0x417750),
@@ -128,6 +131,7 @@ def place(ref, obj, out, assembler, linker):
         ("gd10_split_object_fields",0x1b71cd),("memset",0x1187ec),
         ("atoi",0x118af8),("gd10_object_color3",0x1b6fd5),
         ("gd10_split_scene_records",0x192af1),("gd10_scene_string_equal",0x192d01),
+        ("gd10_level_point_add",0x1b704d),("gd10_object_replace_suffix",0x1b70ed),
         ("gd10_portal_float_color",0x222db5),("_ZNKSs4findEPKcj",0x417f28),("_ZNSsaSEPKc",0x419764),
     ):
         target[label]=(label,va,0,2,ref.names.index(".text"))
@@ -137,7 +141,37 @@ def place(ref, obj, out, assembler, linker):
                      ("qsort",0x11881c),("gd10_death_color4",0x1b17a5),
                      ("arc4random",0x11875c),("roundf",0x118c30),("gd10_end_ui_point_add",0x2492a1)):
         target[label]=(label,va,0,2,ref.names.index(".text"))
-    data_sections={".gd_checkpoint_marker":0x45ae90, ".gd_practice_ui_quit_sound":0x4a2820,
+    data_sections={".gd_object_pit":0x4a1490,
+                   ".gd_object_pit_format":0x4a14a0,
+                   ".gd_circle_radius":0x459804,
+                   ".gd_circle_opacity":0x45980c,
+                   ".gd_setup_table":0x4a166c,
+                   ".gd_setup_bump":0x4a15dc,
+                   ".gd_setup_ring":0x4a15f0,
+                   ".gd_setup_portal01":0x4a1604,
+                   ".gd_setup_portal02":0x4a161c,
+                   ".gd_setup_portal03":0x4a1634,
+                   ".gd_setup_portal04":0x4a164c,
+                   ".gd_setup_editor":0x4a1664,
+                   ".gd_setup_d_spikes":0x4a170c,
+                   ".gd_setup_bump_frame":0x4a1718,
+                   ".gd_setup_rod":0x4a1728,
+                   ".gd_setup_rod_ball":0x4a1730,
+                   ".gd_setup_spike":0x4a173c,
+                   ".gd_setup_pit":0x4a1744,
+                   ".gd_setup_front01":0x4a1748,
+                   ".gd_setup_front02":0x4a1760,
+                   ".gd_setup_front03":0x4a1778,
+                   ".gd_setup_front04":0x4a1790,
+                   ".gd_setup_portal_prefix":0x4a17a8,
+                   ".gd_object_transform_spike":0x4a173c,
+                   ".gd_object_transform_pit":0x4a1744,
+                   ".gd_object_transform_bump":0x4a1718,
+                   ".gd_object_transform_ring":0x4a1480,
+                   ".gd_object_transform_suffix":0x4a14b4,
+                   ".gd_object_transform_glowSuffix":0x4a14c0,
+                   ".gd_object_transform_glow_table":0x4a14d0,
+                   ".gd_checkpoint_marker":0x45ae90, ".gd_practice_ui_quit_sound":0x4a2820,
                    ".rodata":0x45ae1c,".gd_jump_stat":0x4a13c0,".gd_collision_table":0x45addc,
                    ".gd_level_separator":0x4a1814,".gd_level_ring_frame":0x4a1480,
                    ".gd_level_ball_format":0x4a1b60,
