@@ -1,0 +1,69 @@
+_ZNK16CheckpointObject12getPlayerPosEv	CheckpointObject::getPlayerPos() const
+_ZN16CheckpointObject12setPlayerPosEN7cocos2d7CCPointE	CheckpointObject::setPlayerPos(cocos2d::CCPoint)
+_ZNK16CheckpointObject13getPlayerYVelEv	CheckpointObject::getPlayerYVel() const
+_ZN16CheckpointObject13setPlayerYVelEf	CheckpointObject::setPlayerYVel(float)
+_ZNK16CheckpointObject14getFlipGravityEv	CheckpointObject::getFlipGravity() const
+_ZN16CheckpointObject14setFlipGravityEb	CheckpointObject::setFlipGravity(bool)
+_ZNK16CheckpointObject10getFlyModeEv	CheckpointObject::getFlyMode() const
+_ZN16CheckpointObject10setFlyModeEb	CheckpointObject::setFlyMode(bool)
+_ZNK16CheckpointObject10getCanJumpEv	CheckpointObject::getCanJump() const
+_ZN16CheckpointObject10setCanJumpEb	CheckpointObject::setCanJump(bool)
+_ZNK16CheckpointObject12getGhostTypeEv	CheckpointObject::getGhostType() const
+_ZN16CheckpointObject12setGhostTypeEi	CheckpointObject::setGhostType(int)
+_ZNK16CheckpointObject12getCameraPosEv	CheckpointObject::getCameraPos() const
+_ZN16CheckpointObject12setCameraPosEN7cocos2d7CCPointE	CheckpointObject::setCameraPos(cocos2d::CCPoint)
+_ZNK16CheckpointObject10getBGColorEv	CheckpointObject::getBGColor() const
+_ZN16CheckpointObject10setBGColorEN7cocos2d10_ccColor3BE	CheckpointObject::setBGColor(cocos2d::_ccColor3B)
+_ZNK16CheckpointObject14getGroundColorEv	CheckpointObject::getGroundColor() const
+_ZN16CheckpointObject14setGroundColorEN7cocos2d10_ccColor3BE	CheckpointObject::setGroundColor(cocos2d::_ccColor3B)
+_ZNK16CheckpointObject20getActiveEnterEffectEv	CheckpointObject::getActiveEnterEffect() const
+_ZN16CheckpointObject20setActiveEnterEffectE11EnterEffect	CheckpointObject::setActiveEnterEffect(EnterEffect)
+_ZNK16CheckpointObject15getPortalObjectEv	CheckpointObject::getPortalObject() const
+_ZN16CheckpointObject15setPortalObjectEP10GameObject	CheckpointObject::setPortalObject(GameObject*)
+_ZN9PlayLayer16createCheckpointEv	PlayLayer::createCheckpoint()
+_ZN16CheckpointObjectD2Ev	CheckpointObject::~CheckpointObject() [base destructor]
+_ZN16CheckpointObjectD1Ev	CheckpointObject::~CheckpointObject() [complete destructor]
+_ZN16CheckpointObjectD0Ev	CheckpointObject::~CheckpointObject() [deleting destructor]
+_ZN16CheckpointObjectC1Ev	CheckpointObject::CheckpointObject() [complete object]
+_ZN16CheckpointObject6createEv	CheckpointObject::create()
+_ZN16CheckpointObject4initEv	CheckpointObject::init()
+_ZN16CheckpointObject9setObjectEP10GameObject	CheckpointObject::setObject(GameObject*)
+_ZN16CheckpointObject9getObjectEv	CheckpointObject::getObject()
+_ZN12PlayerObject16saveToCheckpointEP16CheckpointObject	PlayerObject::saveToCheckpoint(CheckpointObject*)
+_ZN9PlayLayer18loadLastCheckpointEv	PlayLayer::loadLastCheckpoint()
+_ZN12PlayerObject18loadFromCheckpointEP16CheckpointObject	PlayerObject::loadFromCheckpoint(CheckpointObject*)
+_ZN11GameManager18setAutoCheckpointsEb	GameManager::setAutoCheckpoints(bool)
+_ZN10GameObject11setStateVarEb	GameObject::setStateVar(bool)
+_ZNK12PlayerObject10getPortalPEv	PlayerObject::getPortalP() const
+_ZN12PlayerObject10setPortalPEN7cocos2d7CCPointE	PlayerObject::setPortalP(cocos2d::CCPoint)
+_ZN12PlayerObject23removePendingCheckpointEv	PlayerObject::removePendingCheckpoint()
+_ZN12PlayerObject18tryPlaceCheckpointEv	PlayerObject::tryPlaceCheckpoint()
+_ZN7UILayer14keyBackClickedEv	UILayer::keyBackClicked()
+_ZN7UILayer21toggleCheckpointsMenuEb	UILayer::toggleCheckpointsMenu(bool)
+_ZN7UILayer7onPauseEv	UILayer::onPause()
+_ZN7UILayer7onCheckEv	UILayer::onCheck()
+_ZN7UILayer13onDeleteCheckEv	UILayer::onDeleteCheck()
+_ZN7UILayer10enableMenuEv	UILayer::enableMenu()
+_ZN7UILayer11disableMenuEv	UILayer::disableMenu()
+_ZN9PlayLayer9pauseGameEv	PlayLayer::pauseGame()
+_ZN9PlayLayer6resumeEv	PlayLayer::resume()
+_ZN10PauseLayerD2Ev	PauseLayer::~PauseLayer() [base destructor]
+_ZThn296_N10PauseLayerD1Ev	non-virtual thunk to PauseLayer::~PauseLayer() [complete destructor]
+_ZN10PauseLayerD1Ev	PauseLayer::~PauseLayer() [complete destructor]
+_ZThn296_N10PauseLayerD0Ev	non-virtual thunk to PauseLayer::~PauseLayer() [deleting destructor]
+_ZN10PauseLayerD0Ev	PauseLayer::~PauseLayer() [deleting destructor]
+_ZN10PauseLayerC1Ev	PauseLayer::PauseLayer() [complete object]
+_ZN10PauseLayer6createEv	PauseLayer::create()
+_ZN10PauseLayer7onMusicEv	PauseLayer::onMusic()
+_ZN10PauseLayer4onFXEv	PauseLayer::onFX()
+_ZN10PauseLayer14onPracticeModeEv	PauseLayer::onPracticeMode()
+_ZN10PauseLayer12onNormalModeEv	PauseLayer::onNormalMode()
+_ZN10PauseLayer11onAutoCheckEv	PauseLayer::onAutoCheck()
+_ZN10PauseLayer8onResumeEv	PauseLayer::onResume()
+_ZN10PauseLayer9onRestartEv	PauseLayer::onRestart()
+_ZN10PauseLayer6onEditEv	PauseLayer::onEdit()
+_ZN10PauseLayer6onHelpEv	PauseLayer::onHelp()
+_ZN10PauseLayer6onQuitEv	PauseLayer::onQuit()
+_ZThn304_N10PauseLayer14keyBackClickedEv	non-virtual thunk to PauseLayer::keyBackClicked()
+_ZN10PauseLayer14keyBackClickedEv	PauseLayer::keyBackClicked()
+_ZN10RingObject11resetObjectEv	Clear consumption and reset ring presentation

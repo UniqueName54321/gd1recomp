@@ -46,6 +46,7 @@ DATA_IMPORTS = {
     "gd10_init_zero": 0x54bdf0,
     "gd10_player_reset_point_zero": 0x54c360,
     "gd10_end_empty_rect": 0x54d078,
+    "gd10_practice_ui_black": 0x4a2860,
     "gd10_end_ui_zero": 0x54d654,
     "gd10_player_point_zero": 0x54c360,
     "gd10_player_rect_zero": 0x54c3a0,
@@ -109,7 +110,8 @@ def place(ref, obj, out, assembler, linker):
     exports = {s[0]: s for s in ref.symbols(".dynsym") if s[0]}
     target = {name: s for name, s in exports.items() if s[3] == 2}
     vtables = {name: exports[name] for name in ("_ZTV9PlayLayer", "_ZTV12PlayerObject",
-                                               "_ZTV13EndLevelLayer", "_ZTV15EndPortalObject")}
+                                               "_ZTV13EndLevelLayer", "_ZTV15EndPortalObject",
+                                               "_ZTV16CheckpointObject", "_ZTV10PauseLayer")}
     target.update(vtables)
     # Stripped internal helper. The address is pinned to the verified APK.
     target["gd10_clock_seconds"]=("gd10_clock_seconds",0x1b1f6d,68,2,ref.names.index(".text"))
@@ -135,7 +137,8 @@ def place(ref, obj, out, assembler, linker):
                      ("qsort",0x11881c),("gd10_death_color4",0x1b17a5),
                      ("arc4random",0x11875c),("roundf",0x118c30),("gd10_end_ui_point_add",0x2492a1)):
         target[label]=(label,va,0,2,ref.names.index(".text"))
-    data_sections={".rodata":0x45ae1c,".gd_jump_stat":0x4a13c0,".gd_collision_table":0x45addc,
+    data_sections={".gd_checkpoint_marker":0x45ae90, ".gd_practice_ui_quit_sound":0x4a2820,
+                   ".rodata":0x45ae1c,".gd_jump_stat":0x4a13c0,".gd_collision_table":0x45addc,
                    ".gd_level_separator":0x4a1814,".gd_level_ring_frame":0x4a1480,
                    ".gd_level_ball_format":0x4a1b60,
                    ".gd_level_ks1":0x4a1c64,".gd_level_ks2":0x4a1c6c,

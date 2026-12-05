@@ -116,6 +116,25 @@ run_suite 'PASS 27 ARM percentage, statistics and persistence differential cases
 run_suite 'PASS 3 ARM level archive differential cases' \
     "$tools/check_level_archive.py" "$apk" "$build/level_archive/gameplay.elf"
 
+run_suite 'PASS: 21 original-vs-rebuilt checkpoint capture and ownership cases' \
+    "$tools/check_checkpoint.py" "$apk" "$build/checkpoint/gameplay.elf"
+run_suite 'PASS 8 ARM practice differential and 0 oracle-only cases' \
+    "$tools/check_practice.py" "$apk" --fixture "$build/gameplay.elf" \
+    --fixture "$build/play_reset/gameplay.elf" --fixture "$build/player_death/gameplay.elf" \
+    --fixture "$build/play_init/gameplay.elf" --fixture "$build/complete_flow/gameplay.elf" \
+    --fixture "$build/practice_restore/gameplay.elf" --fixture "$build/checkpoint/gameplay.elf" \
+    --fixture "$build/practice_state/gameplay.elf"
+run_suite 'PASS 8 ARM practice policy and tick differential cases' \
+    "$tools/check_practice_state.py" "$apk" "$build/practice_state/gameplay.elf" "$build/gameplay.elf"
+run_suite 'PASS 13 ARM practice HUD and pause/resume differential cases' \
+    "$tools/check_practice_hud.py" "$apk" "$build/practice_hud/gameplay.elf" "$build/practice_pause/gameplay.elf"
+run_suite 'PASS 7 ARM practice object state differential cases' \
+    "$tools/check_practice_objects.py" "$apk" "$build/practice_objects/gameplay.elf" \
+    "$build/visual_objects/gameplay.elf" "$build/accessors.o"
+
+run_suite 'PASS 6 ARM practice pause overlay control differential cases' \
+    "$tools/check_practice_ui.py" "$apk" "$build/practice_ui/gameplay.elf"
+
 python3 "$tools/check_init_trace.py" "$apk"
 python3 -m unittest discover -s "$tools" -p test_progress.py 2>&1 | tee "$tmp/tracker.log"
 grep -Eq '^Ran 9 tests? in ' "$tmp/tracker.log"
@@ -124,4 +143,4 @@ python3 "$tools/progress.py" "$apk" --matches "$build/matches.tsv" --check "$roo
 python3 "$tools/progress.py" "$apk" --matches "$build/matches.tsv" --json > "$tmp/progress.json"
 diff -u -- "$root/evidence/progress.json" "$tmp/progress.json"
 
-printf '\nRelease verified: matching rosters, 395 ARM differential cases (330 baseline + 65 completion), 9 tracker tests, static init trace, and both progress snapshots.\n'
+printf '\nRelease verified: matching rosters, 458 ARM differential cases (395 baseline + 63 practice), 9 tracker tests, static init trace, and both progress snapshots.\n'

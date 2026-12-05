@@ -4,12 +4,12 @@ Pinned Android `armeabi/libgame.so`, version code 2. Percentages use the **attri
 
 | Domain | Exact function entries | Exact executable-span bytes |
 | --- | ---: | ---: |
-| RobTop game/application | 323 / 1,661 (19.45%) | 69,332 / 352,222 (19.68%) |
+| RobTop game/application | 392 / 1,661 (23.60%) | 74,936 / 352,222 (21.28%) |
 | Third-party engine/runtime/libraries | 10 / 8,820 (0.11%) | 854 / 1,203,202 (0.07%) |
 | Unattributed or conflicting | 1 / 1,328 (0.08%) | 92 / 168,256 (0.05%) |
-| **All inventoried entries** | 334 / 11,809 (2.83%) | 70,278 / 1,723,680 (4.08%) |
+| **All inventoried entries** | 403 / 11,809 (3.41%) | 75,882 / 1,723,680 (4.40%) |
 
-- **Verifier rows:** 334 exact. These are symbol names; aliases can make that count different from the number of unique function entries.
+- **Verifier rows:** 403 exact. These are symbol names; aliases can make that count different from the number of unique function entries.
 - **Inventory:** 11,851 positive-size executable symbol rows before deduplication. Excluded symbol rows: 17 zero size.
 - **Executable footprint:** 3,334,756 file-backed executable-section bytes (`.plt`: 3,356, `.text`: 3,331,400); 1,723,680 lie in the tracked union of symbol spans; 1,611,076 are outside the measurable inventory (for example stripped/local routines, padding, or PLT).
 - **Ownership conflicts:** 0 conflicting entry/ISA groups; 0 bytes covered by spans assigned to different domains. Ambiguous cases stay unattributed.
@@ -33,4 +33,4 @@ python3 tools/progress.py "$APK" --matches build/matches.tsv --write PROGRESS.md
 Use `--check PROGRESS.md` instead of `--write` to fail if the checked-in snapshot is stale. Use `--json` for machine-readable output.
 
 Reference `libgame.so` SHA-256: `cd0a4e90b41421767c80f22014bcaf962d4160ef7368d04fff278585c73acffe`.
-Verifier report SHA-256: `a0f3f54d289a92a1c0d82391ed79342866a9a4aeb71df9d25723f29e74aad908`.
+Verifier report SHA-256: `308a1ac83260ceee5d803d621eec345c81512f64e40610e532c0825d6b22dc7d`.

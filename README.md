@@ -1,9 +1,9 @@
 # gd1recomp
 
-**19.68% of RobTop-attributed executable symbol bytes match exactly**
+**21.28% of RobTop-attributed executable symbol bytes match exactly**
 
-69,332 of 352,222 tracked bytes across 323 RobTop function entries. Across
-all domains, the verifier reports 334 exact symbols, with eight
+74,936 of 352,222 tracked bytes across 392 RobTop function entries. Across
+all domains, the verifier reports 403 exact symbols, with eight
 additional stripped helpers verified separately.
 
 gd1recomp is an unofficial, matching C++ reconstruction of the original
@@ -33,6 +33,12 @@ this project.
 player finish path, celebration and result screen. It also covers the
 separate normal and practice bests, attempt and jump statistics, duplicate
 completion checks, and the level and global statistics dictionary codecs.
+
+[Milestone 13](evidence/MILESTONE-13.md) matches checkpoint capture and
+restore, automatic placement rules, marker ownership, and practice HUD and
+pause controls. Checkpoints save selected player and scenery fields, not
+the entire scene. The original delayed ship checkpoint and its marker
+cleanup are preserved.
 
 Many collaborators remain imports, including parts of the Cocos engine,
 visual effects and audio backends, the JNI bridge, and the final
@@ -89,7 +95,7 @@ install QEMU user mode and an i386 glibc runtime and append:
 Adjust those paths for your distribution. Use `--assembler` and `--linker`
 to override the ARM binutils paths. The release checker creates a fresh
 temporary build, verifies the exact and stripped match lists, and runs
-395 ARM differential cases (330 preserved plus 65 completion and stats cases),
+458 ARM differential cases (395 preserved plus 63 practice cases),
 nine progress tests, and the static initializer check. It also checks both coverage
 snapshots. The ARM tests execute original and
 recompiled routines on the same inputs, with controlled collaborators for
@@ -133,6 +139,11 @@ reconstruction. The visual pass has notes on [camera](reference/CAMERA.md),
 publication. The completion pass is documented in
 [end portal](reference/END-PORTAL.md), [finish flow](reference/COMPLETION-FLOW.md),
 [results UI](reference/COMPLETION-SCREEN.md), and [progress and stats](reference/PROGRESS-STATS.md).
+
+The practice pass has notes on [checkpoint ownership](reference/CHECKPOINTS.md),
+[automatic placement and restore](reference/PRACTICE-FLOW.md), and
+[HUD and pause behavior](reference/PRACTICE-RESTORE.md). See the
+[v0.2.0 release notes](evidence/RELEASE-v0.2.0.md) for Milestones 10–13.
 
 ## Contributing and rights
 

@@ -66,6 +66,14 @@ synthetic dictionary and Cocos collaborators in the test harnesses only.
 See [the completion milestone](evidence/MILESTONE-12.md) and
 [progress/stats notes](reference/PROGRESS-STATS.md) for scope and proof.
 
+Checkpoint capture/lifetime, player and layer restore, automatic checkpoint
+policy, pause, and HUD use separate ABI slices. Preserve the strict signed
+distance, borrowed ship portal, float velocity narrowing and gravity call,
+and the original mark/store/cleanup order. The matcher must compare all 334
+Milestone 12 entries by identity and span. Keep object presentation
+membership separate from trigger consumption. See
+[the practice flow](reference/PRACTICE-FLOW.md).
+
 ## Matching workflow
 
 1. Identify the exact mangled symbol, ELF address, mode, original byte count,
@@ -139,7 +147,7 @@ use that same fixture path for the differential harnesses.
 
 Do not promote an exact match merely because a positive control passes.
 Regression checks must preserve all existing exact verdicts (Milestone 5
-baseline: 229; Milestone 6: 238; Milestone 7: 246; v0.1.0: 259; Milestone 10: 278; Milestone 11: 291; Milestone 12: 334).
+baseline: 229; Milestone 6: 238; Milestone 7: 246; v0.1.0: 259; Milestone 10: 278; Milestone 11: 291; Milestone 12: 334; Milestone 13: 403).
 Rerun the 250 v0.1.0 ARM differential cases: 78 original motion/collision/level
 cases, 11 scene cases, 118 frame/tokenizer/equality cases, 5 full init
 cases, 10 scenery helper cases, and 28 audio lookup cases. Also rerun
@@ -148,6 +156,9 @@ plus the 50 Milestone 11 ARM cases: 20 camera/visibility/physics, 14 ship,
 9 object state and 7 gravity-overlay and shake cases (330 total).
 Milestone 12 adds 65 cases: 6 finish-flow, 14 portal, 15 results,
 27 percentage and statistics, and 3 level-archive cases (395 total).
+Milestone 13 adds 63 cases (458 total), distributed across checkpoint
+capture/ownership, integrated practice flow, automatic policy and timer,
+HUD and pause/resume, object state, and pause overlay controls.
 The harnesses compare independently compiled linked fixture
 overlays. Do not present cases run only on the original APK as
 differential successes. Run the
@@ -172,9 +183,9 @@ executable totals.
   bytes. State the dynamic-symbol denominator, stripped/local blind spots,
   and the inclusion of in-symbol literal pools. Keep jump tables in
   non-executable sections out of executable-byte totals.
-- The M12 baseline is 69,332 / 352,222 RobTop-attributed executable symbol
-  span bytes (19.68%), up from 54,936 in M11, 46,292 in M10 and 38,216 at
-  v0.1.0. A generic matched symbol
+- The M13 baseline is 74,936 / 352,222 RobTop-attributed executable symbol
+  span bytes (21.28%), up from 69,332 in M12, 54,936 in M11, 46,292 in
+  M10 and 38,216 at v0.1.0. A generic matched symbol
   such as `xComp` can remain unattributed. Do not change ownership or the
   denominator just to reach a coverage goal.
 - Distinguish original behavior observations, tracked translations and exact

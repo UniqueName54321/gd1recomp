@@ -333,3 +333,72 @@ exact	0x0024a9ec	148	148	_ZN13EndLevelLayer8onReplayEv	Results replay action
 exact	0x0024aa80	52	52	_ZN13EndLevelLayer6onMenuEv	Results menu action	
 exact	0x0021c874	636	636	_ZN11GJGameLevel15encodeWithCoderEP13DS_Dictionary	Serialize the level and its saved progress	
 exact	0x0021c4c4	944	944	_ZN11GJGameLevel15createWithCoderEP13DS_Dictionary	Restore level fields and saved progress in original setter order	
+exact	0x00193428	32	32	_ZNK16CheckpointObject12getPlayerPosEv	CheckpointObject::getPlayerPos() const	
+exact	0x00193448	30	30	_ZN16CheckpointObject12setPlayerPosEN7cocos2d7CCPointE	CheckpointObject::setPlayerPos(cocos2d::CCPoint)	
+exact	0x00193468	18	18	_ZNK16CheckpointObject13getPlayerYVelEv	CheckpointObject::getPlayerYVel() const	
+exact	0x0019347c	20	20	_ZN16CheckpointObject13setPlayerYVelEf	CheckpointObject::setPlayerYVel(float)	
+exact	0x00193490	18	18	_ZNK16CheckpointObject14getFlipGravityEv	CheckpointObject::getFlipGravity() const	
+exact	0x001934a4	30	30	_ZN16CheckpointObject14setFlipGravityEb	CheckpointObject::setFlipGravity(bool)	
+exact	0x001934c4	20	20	_ZNK16CheckpointObject10getFlyModeEv	CheckpointObject::getFlyMode() const	
+exact	0x001934d8	32	32	_ZN16CheckpointObject10setFlyModeEb	CheckpointObject::setFlyMode(bool)	
+exact	0x001934f8	18	18	_ZNK16CheckpointObject10getCanJumpEv	CheckpointObject::getCanJump() const	
+exact	0x0019350c	30	30	_ZN16CheckpointObject10setCanJumpEb	CheckpointObject::setCanJump(bool)	
+exact	0x0019352c	18	18	_ZNK16CheckpointObject12getGhostTypeEv	CheckpointObject::getGhostType() const	
+exact	0x00193540	20	20	_ZN16CheckpointObject12setGhostTypeEi	CheckpointObject::setGhostType(int)	
+exact	0x00193554	32	32	_ZNK16CheckpointObject12getCameraPosEv	CheckpointObject::getCameraPos() const	
+exact	0x00193574	30	30	_ZN16CheckpointObject12setCameraPosEN7cocos2d7CCPointE	CheckpointObject::setCameraPos(cocos2d::CCPoint)	
+exact	0x00193594	80	80	_ZNK16CheckpointObject10getBGColorEv	CheckpointObject::getBGColor() const	
+exact	0x001935e4	30	30	_ZN16CheckpointObject10setBGColorEN7cocos2d10_ccColor3BE	CheckpointObject::setBGColor(cocos2d::_ccColor3B)	
+exact	0x00193604	100	100	_ZNK16CheckpointObject14getGroundColorEv	CheckpointObject::getGroundColor() const	
+exact	0x00193668	48	48	_ZN16CheckpointObject14setGroundColorEN7cocos2d10_ccColor3BE	CheckpointObject::setGroundColor(cocos2d::_ccColor3B)	
+exact	0x00193698	18	18	_ZNK16CheckpointObject20getActiveEnterEffectEv	CheckpointObject::getActiveEnterEffect() const	
+exact	0x001936ac	20	20	_ZN16CheckpointObject20setActiveEnterEffectE11EnterEffect	CheckpointObject::setActiveEnterEffect(EnterEffect)	
+exact	0x001936c0	18	18	_ZNK16CheckpointObject15getPortalObjectEv	CheckpointObject::getPortalObject() const	
+exact	0x001936d4	20	20	_ZN16CheckpointObject15setPortalObjectEP10GameObject	CheckpointObject::setPortalObject(GameObject*)	
+exact	0x0019a7b4	328	328	_ZN9PlayLayer16createCheckpointEv	PlayLayer::createCheckpoint()	
+exact	0x0019b82c	116	116	_ZN16CheckpointObjectD2Ev	CheckpointObject::~CheckpointObject() [base destructor]	
+exact	0x0019b8a0	116	116	_ZN16CheckpointObjectD1Ev	CheckpointObject::~CheckpointObject() [complete destructor]	
+exact	0x0019b914	30	30	_ZN16CheckpointObjectD0Ev	CheckpointObject::~CheckpointObject() [deleting destructor]	
+exact	0x0019b934	68	68	_ZN16CheckpointObjectC1Ev	CheckpointObject::CheckpointObject() [complete object]	
+exact	0x0019b978	122	122	_ZN16CheckpointObject6createEv	CheckpointObject::create()	
+exact	0x0019b9f4	12	12	_ZN16CheckpointObject4initEv	CheckpointObject::init()	
+exact	0x0019ba00	76	76	_ZN16CheckpointObject9setObjectEP10GameObject	CheckpointObject::setObject(GameObject*)	
+exact	0x0019ba4c	18	18	_ZN16CheckpointObject9getObjectEv	CheckpointObject::getObject()	
+exact	0x001b66e4	264	264	_ZN12PlayerObject16saveToCheckpointEP16CheckpointObject	PlayerObject::saveToCheckpoint(CheckpointObject*)	
+exact	0x0019a994	300	300	_ZN9PlayLayer18loadLastCheckpointEv	PlayLayer::loadLastCheckpoint()	
+exact	0x001b67ec	312	312	_ZN12PlayerObject18loadFromCheckpointEP16CheckpointObject	PlayerObject::loadFromCheckpoint(CheckpointObject*)	
+exact	0x0019e860	30	30	_ZN11GameManager18setAutoCheckpointsEb	GameManager::setAutoCheckpoints(bool)	
+exact	0x001b2454	32	32	_ZN10GameObject11setStateVarEb	GameObject::setStateVar(bool)	
+exact	0x001b2544	34	34	_ZNK12PlayerObject10getPortalPEv	PlayerObject::getPortalP() const	
+exact	0x001b2568	30	30	_ZN12PlayerObject10setPortalPEN7cocos2d7CCPointE	PlayerObject::setPortalP(cocos2d::CCPoint)	
+exact	0x001b6924	114	114	_ZN12PlayerObject23removePendingCheckpointEv	PlayerObject::removePendingCheckpoint()	
+exact	0x001b6998	776	776	_ZN12PlayerObject18tryPlaceCheckpointEv	PlayerObject::tryPlaceCheckpoint()	
+exact	0x0019238c	18	18	_ZN7UILayer14keyBackClickedEv	UILayer::keyBackClicked()	
+exact	0x001923a0	54	54	_ZN7UILayer21toggleCheckpointsMenuEb	UILayer::toggleCheckpointsMenu(bool)	
+exact	0x001923d8	36	36	_ZN7UILayer7onPauseEv	UILayer::onPause()	
+exact	0x001923fc	76	76	_ZN7UILayer7onCheckEv	UILayer::onCheck()	
+exact	0x00192448	36	36	_ZN7UILayer13onDeleteCheckEv	UILayer::onDeleteCheck()	
+exact	0x0019246c	40	40	_ZN7UILayer10enableMenuEv	UILayer::enableMenu()	
+exact	0x00192494	40	40	_ZN7UILayer11disableMenuEv	UILayer::disableMenu()	
+exact	0x0019b55c	136	136	_ZN9PlayLayer9pauseGameEv	PlayLayer::pauseGame()	
+exact	0x0019b5e4	368	368	_ZN9PlayLayer6resumeEv	PlayLayer::resume()	
+exact	0x001c896c	148	148	_ZN10PauseLayerD2Ev	PauseLayer::~PauseLayer() [base destructor]	
+exact	0x001c8a00	20	20	_ZThn296_N10PauseLayerD1Ev	non-virtual thunk to PauseLayer::~PauseLayer() [complete destructor]	
+exact	0x001c8a14	148	148	_ZN10PauseLayerD1Ev	PauseLayer::~PauseLayer() [complete destructor]	
+exact	0x001c8aa8	20	20	_ZThn296_N10PauseLayerD0Ev	non-virtual thunk to PauseLayer::~PauseLayer() [deleting destructor]	
+exact	0x001c8abc	30	30	_ZN10PauseLayerD0Ev	PauseLayer::~PauseLayer() [deleting destructor]	
+exact	0x001c8b60	132	132	_ZN10PauseLayerC1Ev	PauseLayer::PauseLayer() [complete object]	
+exact	0x001c8be4	132	132	_ZN10PauseLayer6createEv	PauseLayer::create()	
+exact	0x001c9eb8	22	22	_ZN10PauseLayer7onMusicEv	PauseLayer::onMusic()	
+exact	0x001c9ed0	22	22	_ZN10PauseLayer4onFXEv	PauseLayer::onFX()	
+exact	0x001c9ee8	46	46	_ZN10PauseLayer14onPracticeModeEv	PauseLayer::onPracticeMode()	
+exact	0x001c9f18	46	46	_ZN10PauseLayer12onNormalModeEv	PauseLayer::onNormalMode()	
+exact	0x001c9f48	62	62	_ZN10PauseLayer11onAutoCheckEv	PauseLayer::onAutoCheck()	
+exact	0x001c9f88	44	44	_ZN10PauseLayer8onResumeEv	PauseLayer::onResume()	
+exact	0x001c9fb4	70	70	_ZN10PauseLayer9onRestartEv	PauseLayer::onRestart()	
+exact	0x001c9ffc	188	188	_ZN10PauseLayer6onEditEv	PauseLayer::onEdit()	
+exact	0x001ca0b8	34	34	_ZN10PauseLayer6onHelpEv	PauseLayer::onHelp()	
+exact	0x001ca0dc	100	100	_ZN10PauseLayer6onQuitEv	PauseLayer::onQuit()	
+exact	0x001ca140	20	20	_ZThn304_N10PauseLayer14keyBackClickedEv	non-virtual thunk to PauseLayer::keyBackClicked()	
+exact	0x001ca154	8	8	_ZN10PauseLayer14keyBackClickedEv	PauseLayer::keyBackClicked()	
+exact	0x00222c0c	48	48	_ZN10RingObject11resetObjectEv	Clear consumption and reset ring presentation	
