@@ -1,0 +1,13 @@
+PASS _ZN9PlayLayer14tintBackground duration=0.0: field, tags, actions/color
+PASS _ZN9PlayLayer14tintBackground duration=0.5: field, tags, actions/color
+PASS _ZN9PlayLayer14tintBackground duration=-0.5: field, tags, actions/color
+PASS _ZN9PlayLayer14tintBackground duration=nan: field, tags, actions/color
+PASS _ZN9PlayLayer10tintGround duration=0.0: field, tags, actions/color
+PASS _ZN9PlayLayer10tintGround duration=0.5: field, tags, actions/color
+PASS _ZN9PlayLayer10tintGround duration=-0.5: field, tags, actions/color
+PASS _ZN9PlayLayer10tintGround duration=nan: field, tags, actions/color
+PASS animateOutGround immediately=0: points, action ordering, callback
+PASS animateOutGround immediately=1: points, action ordering, callback
+PASS 10 original-vs-rebuilt ARM cases (Cocos doubles)
+
+Negative control: changed only overlay1's stop-action tag from 3 to 4 in a temporary source copy. Differential test rejected the altered call log on the first tintGround case.

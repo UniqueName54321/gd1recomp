@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# Reproduce the public v0.1.0 release without reading an existing build/.
+set -euo pipefail
+
+usage() {
+    cat <<'USAGE'
+Usage: tools/verify_release.sh APK --toolchain NDK_GCC_DIR [matcher options]
+
+Requires Python 3, Unicorn, GNU ARM binutils, and GCC 4.4.3 from Android NDK r8.
+The caller supplies the hash-pinned APK. Relative argument paths are resolved
+from the caller's working directory. The script creates and removes its own
+build directory, so do not pass --out.
+
+Matcher options (passed through unchanged):
+  --assembler PATH --linker PATH
+  --qemu-i386 PATH [--i386-loader PATH --i386-libdir PATH]
+USAGE
+}
+
+if [[ ${1:-} == --help || ${1:-} == -h ]]; then usage; exit 0; fi
+if (( $# < 2 )); then usage >&2; exit 2; fi
+apk=$1
+shift
+for arg in "$@"; do
+    if [[ $arg == --out || $arg == --out=* ]]; then
+        printf 'verify_release.sh controls the build directory; omit --out.\n' >&2
+        exit 2
+    fi
+done
+
+tools=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+root=$(dirname -- "$tools")
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/gd1recomp-verify.XXXXXXXX")
+trap 'rm -rf -- "$tmp"' EXIT
+build="$tmp/build"
+export PYTHONDONTWRITEBYTECODE=1
+export LC_ALL=C
+
+if ! python3 -c 'import unicorn' >/dev/null 2>&1; then
+    printf 'The ARM tests need Python Unicorn. Install it in your current Python environment.\n' >&2
+    exit 1
+fi
+
+python3 "$tools/match.py" "$apk" "$@" --out "$build"
+diff -u -- "$root/evidence/arm-byte-matches.tsv" "$build/matches.tsv"
+diff -u -- "$root/evidence/frames-private-matches.tsv" "$build/frames/private-matches.tsv"
+diff -u -- "$root/evidence/init-private-matches.tsv" "$build/init-private-matches.tsv"
+
+# Pin suite summaries as well as their exit codes, so a skipped suite or a
+# removed case cannot pass solely by returning success.
+run_suite() {
+    local summary=$1
+    shift
+    python3 "$@" 2>&1 | tee "$tmp/suite.log"
+    if ! grep -Fxq -- "$summary" "$tmp/suite.log"; then
+        printf 'Missing expected test summary: %s\n' "$summary" >&2
+        exit 1
+    fi
+}
+
+run_suite 'PASS: 27 original-vs-rebuilt ARM cases' \
+    "$tools/check_motion.py" "$apk" "$build/gameplay.elf"
+run_suite 'PASS: 32 original-vs-rebuilt ARM collision cases' \
+    "$tools/check_collisions.py" "$apk" "$build/gameplay.elf"
+run_suite 'PASS: 19 original-vs-rebuilt ARM level-entry cases' \
+    "$tools/check_level.py" "$apk" "$build/level/gameplay.elf"
+run_suite 'PASS: 11 original-vs-rebuilt ARM scene-loading cases' \
+    "$tools/check_scene.py" "$apk" "$build/scene/gameplay.elf" \
+    "$build/frames/frames.elf" "$build/gameplay.elf" "$build/level/gameplay.elf"
+run_suite 'PASS 118 frame/tokenizer/equality ARM differential cases' \
+    "$tools/check_frames.py" "$apk" "$build/frames/frames.elf"
+run_suite 'PASS 5 ARM init differential cases' \
+    "$tools/check_init.py" "$apk" "$build/play_init/gameplay.elf" \
+    --scene-fixture "$build/init_entry/gameplay.elf" \
+    --create-fixture "$build/level/gameplay.elf" \
+    --start-fixture "$build/gameplay.elf"
+run_suite 'PASS 10 original-vs-rebuilt ARM cases (Cocos doubles)' \
+    "$tools/check_init_helpers.py" "$apk" "$build/init_helpers/gameplay.elf"
+run_suite '28 ARM audio lookup and allocator-lifetime cases passed.' \
+    "$tools/check_init_audio.py" "$apk" "$build/init_audio/gameplay.elf"
+
+python3 "$tools/check_init_trace.py" "$apk"
+python3 -m unittest discover -s "$tools" -p test_progress.py 2>&1 | tee "$tmp/tracker.log"
+grep -Eq '^Ran 9 tests? in ' "$tmp/tracker.log"
+grep -Fxq 'OK' "$tmp/tracker.log"
+python3 "$tools/progress.py" "$apk" --matches "$build/matches.tsv" --check "$root/PROGRESS.md"
+python3 "$tools/progress.py" "$apk" --matches "$build/matches.tsv" --json > "$tmp/progress.json"
+diff -u -- "$root/evidence/progress.json" "$tmp/progress.json"
+
+printf '\nRelease verified: matching rosters, 250 ARM differential cases, 9 tracker tests, static init trace, and both progress snapshots.\n'

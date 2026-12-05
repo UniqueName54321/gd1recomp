@@ -1,0 +1,4 @@
+status	apk_address	apk_bytes	built_bytes	symbol	first_difference
+exact	0x0019286c	12	12	gd10_init_random	
+exact	0x00192878	120	120	gd10_init_color3	
+exact	0x001928f0	128	128	gd10_init_color4	

@@ -1,0 +1,176 @@
+# gd1recomp: Geometry Dash 1.0 matching reconstruction
+
+Read this file before changing the reconstruction. These instructions govern
+this project only; follow the user's current milestone and preserve unrelated
+work already in the checkout.
+
+## Objective and boundaries
+
+- Recover readable, typed C++ for the **pinned Android Geometry Dash 1.0 APK,
+  version code 2**, targeting `lib/armeabi/libgame.so` (32-bit ARM/Thumb).
+  `tools/elf32.py` enforces the reference APK SHA-256. A similar APK, a later
+  version, or a desktop executable is not an interchangeable reference.
+- Favor exact matching over adding breadth. Give an unresolved or
+  behavior-checked implementation a separate status, with its known
+  differences. Do not claim the whole native library, launcher, or game is
+  rebuilt when only an isolated slice is verified.
+- Do not distribute the original APK, native library, levels, game assets,
+  SDK, or generated executables in milestone archives. The launcher uses the
+  user's supplied APK in a compatible Android guest; it is not a native port.
+- Do not copy original instruction bytes, emit original instruction sequences
+  as inline assembly or raw data, hand-patch generated instructions, or mask
+  differing bytes to earn an exact verdict. Keep comparison and analysis of
+  the reference separate from generated code. Ordinary relocations resolving
+  verified symbol addresses are allowed and must be documented.
+
+## Working layout
+
+| Path | Purpose |
+| --- | --- |
+| `src/` | Recovered C++ and explicit matcher rosters. Class declarations are partial ABI views, not interchangeable complete headers. |
+| `tools/match.py`, `tools/place_gameplay.py` | GCC compilation, assembly/link, dependency references, original-address placement and full-span byte verification. |
+| `tools/check_motion.py`, `tools/check_collisions.py`, `tools/check_level.py`, `tools/check_scene.py`, `tools/check_frames.py`, `tools/check_init*.py` | Original-vs-rebuilt ARM differential harnesses. Use the compiled fixture, not a host approximation. |
+| `tools/progress.py`, `tools/test_progress.py` | Reproducible count/byte coverage, ownership rules and metric tests. |
+| `reference/` | Hand-authored matching and ABI notes. Generate any optional decompiler output locally and keep it out of Git. |
+| `evidence/` | Stable fingerprint, native symbol inventory, verification results and milestone write-ups. Keep prior reports identifiable when updating an aggregate snapshot. |
+| `PROGRESS.md` | Generated summary; regenerate from a successful fresh matcher report. |
+| `build/`, `dist/` | Local verification products and source-only deliverable archives. Do not commit compiled fixtures or include them in ZIPs. |
+
+Keep `src/level.cpp` and `src/level_abi.h` isolated from gameplay ABI views.
+The level fixture is `build/level/gameplay.elf`; run
+`python3 tools/check_level.py "$APK" build/level/gameplay.elf` after changes.
+The scene and frame fixtures are separately linked as
+`build/scene/gameplay.elf` and `build/frames/frames.elf`. The reconstructed
+scene parser must remain byte-exact. See [the level-loading map](reference/LEVEL-LOADING.md)
+and [init ABI notes](reference/PLAYLAYER-INIT.md) before editing scene startup.
+The full initializer is exact in `build/play_init/gameplay.elf`; it must not
+overlap the adjacent `startGame` symbol. Its ABI view is isolated from the
+scene/level views. Keep loader data dependencies address-only where they
+refer to original asset contents, such as audio effects charts. Do not
+bundle those assets. Run the startup/ownership case with all three overlays
+enabled (scene, create and start) so it exercises rebuilt callers as well
+as rebuilt init.
+
+## Matching workflow
+
+1. Identify the exact mangled symbol, ELF address, mode, original byte count,
+   call sites and neighboring boundaries. Thumb symbols use an odd address
+   tag; clear that bit for file-span comparisons, preserve it for branch ABI.
+2. Trace the original control flow and dependencies. Cross-check decompiler
+   pseudocode against disassembly, calling convention and relevant caller
+   behavior. Treat guessed class-field names and type interpretations as
+   provisional; note their offsets and evidence near the implementation.
+3. Implement the smallest coherent source slice. Match source-level constant
+   types, signedness, evaluation order, base-pointer adjustment, scope,
+   aggregate size/return ABI and object lifetimes before changing compiler
+   options. Prefer a common already-verified dependency over a duplicate.
+   Never link competing partial class layouts together as though they were
+   standalone game implementations.
+4. Keep function manifests explicit. `exact` requires every byte of the linked
+   original symbol span to match, including in-span literal pools and resolved
+   relocations. Compare externally placed jump/data tables separately, and
+   do not count non-executable table bytes in the code tracker. Nonmatching
+   translations should have a specific tested behavior claim or analysis note;
+   missing and different expected-exact functions are release failures.
+5. Keep the compiler profile pinned (Android NDK r8 GCC 4.4.3, existing Thumb/
+   PIC flags). Introduce a per-function profile only with reproducible code
+   generation evidence and a regression check. The existing alternate
+   stack-layout profile is for verification fixtures only. The XScale tune
+   for the initializer, scenery helpers, `flipGravity` and settings decoder
+   preserves `-march=armv5te`; use it only where confirmed by match results.
+   Importing complete compiled sections, including assembler-local labels,
+   is not permission to alter instructions or call sequences.
+6. Use placed NOBITS dependency labels/linker fixtures only to resolve
+   reference addresses. Fixtures are not a complete or standalone engine.
+   A mock in an ARM differential test is not a reconstructed production
+   subsystem. Note which imports, vtable slots, or side effects are mocked.
+
+## Build and regression gate
+
+Run from the project root on a Linux host with Python, GNU ARM binutils,
+the specified GCC from NDK r8, and Python Unicorn for differential tests.
+Set the following environment variables for your own toolchain and APK
+locations; do not add machine-specific paths to tracked files.
+
+```sh
+APK="/path/to/pinned/Geometry Dash 1.0.apk"
+TC="/path/to/android-ndk-r8/toolchains/arm-linux-androideabi-4.4.3/prebuilt/linux-x86"
+
+python3 tools/inspect_apk.py "$APK"
+python3 tools/match.py "$APK" --toolchain "$TC"
+python3 tools/check_motion.py "$APK" build/gameplay.elf
+python3 tools/check_collisions.py "$APK" build/gameplay.elf
+python3 tools/check_level.py "$APK" build/level/gameplay.elf
+python3 tools/check_scene.py "$APK" build/scene/gameplay.elf build/frames/frames.elf build/gameplay.elf build/level/gameplay.elf
+python3 tools/check_frames.py "$APK" build/frames/frames.elf
+python3 tools/check_init_trace.py "$APK"
+python3 tools/check_init.py "$APK" build/play_init/gameplay.elf \
+  --scene-fixture build/init_entry/gameplay.elf \
+  --create-fixture build/level/gameplay.elf --start-fixture build/gameplay.elf
+python3 tools/check_init_helpers.py "$APK" build/init_helpers/gameplay.elf
+python3 tools/check_init_audio.py "$APK" build/init_audio/gameplay.elf
+python3 -m unittest discover -s tools -p 'test_progress.py'
+python3 tools/progress.py "$APK" --matches build/matches.tsv --write PROGRESS.md
+python3 tools/progress.py "$APK" --matches build/matches.tsv --json > evidence/progress.json
+python3 tools/progress.py "$APK" --matches build/matches.tsv --check PROGRESS.md
+```
+
+If the host cannot run the 32-bit Linux compiler directly, pass
+`--qemu-i386`, `--i386-loader`, and `--i386-libdir` to the matcher.
+`--assembler` and `--linker` allow explicit GNU ARM binutils paths. See the
+README for the toolchain fingerprint and additional options. Supplying
+`--out` keeps independent experiments out of the default `build/` directory;
+use that same fixture path for the differential harnesses.
+
+Do not promote an exact match merely because a positive control passes.
+Regression checks must preserve all existing exact verdicts (Milestone 5
+baseline: 229; Milestone 6: 238; Milestone 7: 246; Milestone 8: 259).
+Rerun all 250 ARM differential cases: 78 original motion/collision/level
+cases, 11 scene cases, 118 frame/tokenizer/equality cases, 5 full init
+cases, 10 scenery helper cases, and 28 audio lookup cases. Also run the
+nine tracker tests and static init verifier. Keep tests focused on observed
+1.0 behavior, including failure paths, lifetime and ownership, and the
+actual order of side effects. Identify what is only traced, original code
+used as an oracle, or mocked. Rerun from a clean archive extraction before
+publishing when practical. Track all seven verified stripped helpers
+separately from dynamic-symbol counts, and exclude jump-table bytes from
+executable totals.
+
+## Ownership and coverage
+
+- Keep RobTop game/application functions separate from recognized Cocos2d-x,
+  audio, XML/image/network libraries and toolchain/runtime code.
+- Only add ownership rules backed by identifiable ABI names from the pinned
+  ELF; keep ambiguous/shared support code or conflicting entries unattributed.
+  A namespace in an argument type is not ownership evidence, and a nearby
+  address alone does not prove provenance.
+- Use unique normalized function entries and the union of file-backed
+  executable symbol spans. Aliases and overlapped addresses are not additional
+  bytes. State the dynamic-symbol denominator, stripped/local blind spots,
+  and the inclusion of in-symbol literal pools. Keep jump tables in
+  non-executable sections out of executable-byte totals.
+- The M8 baseline is 38,216 / 352,222 RobTop-attributed executable symbol
+  span bytes (10.85%). Do not change the attribution or denominator just
+  to reach a coverage goal.
+- Distinguish original behavior observations, tracked translations and exact
+  matches in the milestone report. Record totals, deltas, tests, blockers,
+  and the next smallest useful source-matching target.
+
+## Collaboration and handoff
+
+Keep edits scoped to the assigned slice. Do not revert overlapping work or
+reuse the common build directory for simultaneous experiments. Store
+temporary disassembly, local packages, and debug objects outside tracked
+deliverables. Include `AGENTS.md`, the regenerated `PROGRESS.md`, source,
+tools, tests and evidence in the source-only archive, and retain the prior
+milestone separately so progress can be checked across releases.
+
+## Public release boundaries
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the no-leaked-source and
+provenance policy. Do not commit raw disassembly, Ghidra outputs,
+compiled artifacts, executable versions of fixtures, or the contents
+of a local APK. The public tree omits bulk binary-derived export files.
+Keep release coverage mechanically tied to verified code and unchanged
+ownership rules. `./tools/verify_release.sh` exercises the complete
+v0.1.0 regression gate from an isolated build directory.

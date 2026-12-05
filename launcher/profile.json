@@ -1,0 +1,6 @@
+{
+  "sha256": "3d9ed380bdb4750213d87a397288849b9cd8e57b9eb73a86698940a7d3ac9d99",
+  "package": "com.robtopx.geometryjump",
+  "activity": "com.robtopx.geometryjump.GeometryJump",
+  "abis": ["armeabi"]
+}

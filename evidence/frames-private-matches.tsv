@@ -1,0 +1,5 @@
+label	original_va	original_size	compiled_size	exact
+gd10_split_scene_records	0x00192af0	344	344	true
+gd10_split_object_fields	0x001b71cc	344	344	true
+gd10_scene_string_equal	0x00192d00	36	36	true
+gd10_object_string_equal	0x001b73dc	36	36	true

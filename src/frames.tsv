@@ -1,0 +1,2 @@
+_ZN10GameObject10frameToKeyEPKc	GameObject::frameToKey(char const*)
+_ZN10GameObject10keyToFrameEPKc	GameObject::keyToFrame(char const*)

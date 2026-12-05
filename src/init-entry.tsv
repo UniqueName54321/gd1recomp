@@ -1,0 +1,11 @@
+_ZN9PlayLayer5sceneEP11GJGameLevel	PlayLayer scene factory and publication
+_ZN10LevelTools16getAudioFileNameEi	Track-to-audio resource dispatch
+_ZN10LevelTools14getAudioStringEi	Track-to-original effect-data dispatch
+_ZN9PlayLayer16animateOutGroundEb	Initial ground animation
+_ZN7UILayer6createEv	UI factory ownership
+_ZN18GameEffectsManager6createEP9PlayLayer	Effects manager factory ownership
+_ZN18GameEffectsManager4initEP9PlayLayer	Non-owning effects manager back-reference
+_ZN17AudioEffectsLayer6createESs	Audio effects factory and string cleanup
+_ZN9PlayLayer14tintBackgroundEN7cocos2d10_ccColor3BEf	Background tint and action replacement
+_ZN9PlayLayer10tintGroundEN7cocos2d10_ccColor3BEf	Scenery tint and action replacement
+_ZN9PlayLayer4initEP11GJGameLevel	Ordered PlayLayer initialization

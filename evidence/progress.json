@@ -1,0 +1,39 @@
+{
+  "apk_sha256": "3d9ed380bdb4750213d87a397288849b9cd8e57b9eb73a86698940a7d3ac9d99",
+  "conflicting_entry_aliases": 0,
+  "domains": {
+    "dependency": {
+      "executable_bytes_exact": 770,
+      "executable_bytes_total": 1203202,
+      "functions_exact": 8,
+      "functions_total": 8820
+    },
+    "game": {
+      "executable_bytes_exact": 38216,
+      "executable_bytes_total": 352222,
+      "functions_exact": 251,
+      "functions_total": 1661
+    },
+    "unknown": {
+      "executable_bytes_exact": 0,
+      "executable_bytes_total": 168256,
+      "functions_exact": 0,
+      "functions_total": 1328
+    }
+  },
+  "excluded_symbol_rows": {
+    "zero_size": 17
+  },
+  "executable_section_bytes": {
+    ".plt": 3356,
+    ".text": 3331400
+  },
+  "match_report_sha256": "9624c21347fc2cb650f693d3b12c21ae3838ecf16b52f77dd7925e005d196646",
+  "matcher_rows": {
+    "exact": 259
+  },
+  "native_sha256": "cd0a4e90b41421767c80f22014bcaf962d4160ef7368d04fff278585c73acffe",
+  "overlapping_mixed_domain_bytes": 0,
+  "positive_ranges_symbol_rows": 11851,
+  "schema_version": 1
+}

@@ -1,0 +1,102 @@
+PASS edge touching
+PASS horizontal gap
+PASS vertical gap
+PASS containment
+PASS ground clamp
+PASS flipped floor death
+PASS world ceiling death
+PASS ship upper clamp
+PASS ship lower clamp
+PASS empty negative section
+PASS neighboring sections visited in order
+PASS integrated solid landing
+PASS normal solid
+PASS disabled solid skipped
+PASS hazard deferred until after solid
+PASS hazard without overlap cleared
+PASS flip up
+PASS flip down
+PASS enter ship
+PASS exit ship
+PASS new pad
+PASS used pad ignored
+PASS new ring
+PASS used ring ignored
+PASS cube landing
+PASS ship underside contact
+PASS inverted ceiling landing
+PASS cube moving away from top
+PASS side collision kills
+PASS outer overlap not enough for side kill
+PASS snap moves at most one unit
+PASS same-key transition does not snap
+PASS: 32 original-vs-rebuilt ARM collision cases
+PASS _ZN9PlayLayer6updateEf: 3 cases
+PASS _ZN12PlayerObject6updateEf: 7 cases
+PASS _ZN12PlayerObject11flipGravityEb: 5 cases
+PASS _ZN12PlayerObject9hitGroundEb: 5 cases
+PASS _ZN12PlayerObject10updateJumpEf: 7 cases
+PASS: 27 original-vs-rebuilt ARM cases
+PASS empty token array
+PASS ordered key/value pairs
+PASS ring frame routes to RingObject
+PASS another frame routes to GameObject
+PASS initial settings defaults
+PASS level setup getter copies the string
+PASS header without kS1 keeps defaults
+PASS present kS1 enables colours and track
+PASS object transforms and key-9 depth
+PASS tint channels and duration
+PASS ball frame clamp -1
+PASS ball frame clamp 2
+PASS ball frame clamp 6
+PASS object factory accepts
+PASS object factory discards
+PASS play layer factory accepts
+PASS play layer factory discards
+PASS settings factory accepts
+PASS settings factory discards
+PASS: 19 original-vs-rebuilt ARM level-entry cases
+PASS empty scene still constructs a viewport-bounded end portal
+PASS exactly one space also bypasses record parsing
+PASS header retained once; trailing semicolon does not add a record
+PASS batch routing, spawn queue, section assignment, and content-bounded finish
+PASS upright rod adds a small colored ball in the additive batch
+PASS flipped rod uses the lower origin and clamps its style
+PASS all four portal companion selections with copied transforms
+PASS key 31 preserves the rightmost start marker
+PASS failed end-portal initialization deletes the object
+PASS rain transition uses the initialization helper's audio slot
+PASS initialization's music reset clears the cached audio string
+PASS: 11 original-vs-rebuilt ARM scene-loading cases
+PASS 118 frame/tokenizer/equality ARM differential cases
+Verified init extent, 12 branch anchors, GOT callback, rain setter, and literals.
+PASS base init failure: 1 events
+PASS default settings and deferred lifecycle: 150 events
+PASS parsed settings, wide viewport and optional ownership: 150 events
+PASS create failure releases its allocation: 7 events
+PASS scene publishes and owns initialized layer: 157 events
+PASS 5 ARM init differential cases
+Overlaid rebuilt symbols: _ZN9PlayLayer4initEP11GJGameLevel, _ZN9PlayLayer5sceneEP11GJGameLevel, _ZN9PlayLayer6createEP11GJGameLevel, _ZN9PlayLayer9startGameEv
+PASS _ZN9PlayLayer14tintBackground duration=0.0: field, tags, actions/color
+PASS _ZN9PlayLayer14tintBackground duration=0.5: field, tags, actions/color
+PASS _ZN9PlayLayer14tintBackground duration=-0.5: field, tags, actions/color
+PASS _ZN9PlayLayer14tintBackground duration=nan: field, tags, actions/color
+PASS _ZN9PlayLayer10tintGround duration=0.0: field, tags, actions/color
+PASS _ZN9PlayLayer10tintGround duration=0.5: field, tags, actions/color
+PASS _ZN9PlayLayer10tintGround duration=-0.5: field, tags, actions/color
+PASS _ZN9PlayLayer10tintGround duration=nan: field, tags, actions/color
+PASS animateOutGround immediately=0: points, action ordering, callback
+PASS animateOutGround immediately=1: points, action ordering, callback
+PASS 10 original-vs-rebuilt ARM cases (Cocos doubles)
+28 ARM audio lookup and allocator-lifetime cases passed.
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+Matcher: 259 exact exported symbol spans, including all 246 from Milestone 7.
+Stripped routines: 4 scene/frame helpers preserved; 3 init helpers exact.
+Init negative control (scratch only): changed background root z from -1 to 0.
+The mutated init had 6,652 bytes (vs 6,660), first mismatch +0x2e, and
+failed the ARM graph check. The base-only failure path still passed.
